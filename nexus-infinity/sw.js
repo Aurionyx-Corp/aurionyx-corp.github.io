@@ -1,4 +1,4 @@
-const CACHE = "nexus-infinity-v4-shell";
+const CACHE = "nexus-infinity-v4-1-shell";
 const CORE = ["./", "./index.html", "./manifest.json", "./icons/nexus.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
