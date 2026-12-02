@@ -80,9 +80,9 @@ $('generate').addEventListener('click',generate);$('quickGenerate').addEventList
 const pilot=localStorage.getItem(PROFILE)||'';$('pilotName').value=pilot;$('pilotStat').textContent=pilot||'Пилот';
 $('saveProfile').addEventListener('click',()=>{const n=$('pilotName').value.trim();localStorage.setItem(PROFILE,n);$('pilotStat').textContent=n||'Пилот';$('profileMessage').textContent=n?'Позывной сохранён. Удачной экспедиции!':'Позывной очищен.'});
 const guideTexts=[['Добро пожаловать, исследователь!','Это твоя собственная цифровая вселенная. Здесь ты будешь открывать новые миры и собирать свою коллекцию.'],['Центр управления','На главной странице находятся основные показатели экспедиции и быстрый доступ к открытиям.'],['Атлас и галактическая карта','Создавай планеты в Атласе. Каждая открытая планета появится на твоей карте — нажми на светящуюся точку, чтобы узнать подробности.'],['Твой профиль','Выбери позывной пилота. Твои открытия и имя сохраняются на этом устройстве. Пора начинать путешествие!']];
-function guideOpen(){step=0;guideRender();$('guideLayer').hidden=false}
+function guideOpen(){step=0;guideRender();$('guideLayer').hidden=false;$('guideLayer').style.display='grid'}
 function guideRender(){const s=guideTexts[step];$('guideTitle').textContent=s[0];$('guideText').textContent=s[1];$('guideDots').innerHTML=guideTexts.map((_,i)=>'<i class="'+(i===step?'on':'')+'"></i>').join('');$('guideNext').textContent=step===guideTexts.length-1?'Начать путешествие':'Далее →'}
-function guideClose(){ $('guideLayer').hidden=true;localStorage.setItem(SEEN,'1')}
+function guideClose(){ $('guideLayer').hidden=true;$('guideLayer').style.display='none';localStorage.setItem(SEEN,'1')}
 $('guideOpen').addEventListener('click',guideOpen);$('guideAgain').addEventListener('click',guideOpen);$('guideSkip').addEventListener('click',guideClose);
 $('guideNext').addEventListener('click',()=>{if(step<guideTexts.length-1){step++;guideRender()}else guideClose()});
 if(!localStorage.getItem(SEEN))guideOpen();
