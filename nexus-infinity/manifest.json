@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "NEXUS ∞ — цифровая вселенная",
+  "short_name": "NEXUS ∞",
+  "description": "Исследуй миры, создавай планеты и собирай собственную галактическую карту.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080b1c",
+  "theme_color": "#080b1c",
+  "icons": [
+    {
+      "src": "./icons/nexus.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
