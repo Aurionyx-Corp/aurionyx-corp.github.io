@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b1c">
+<meta name="description" content="NEXUS ∞ — твоя интерактивная цифровая вселенная.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/nexus.svg" type="image/svg+xml">
+<title>NEXUS ∞ — цифровая вселенная</title>
+<style>
+:root{color-scheme:dark;--bg:#080b1c;--panel:rgba(19,25,55,.78);--line:rgba(130,157,255,.2);--blue:#79d9ff;--violet:#a78bfa;--muted:#9aa8ca;--text:#eef3ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#26356b 0,transparent 48%),radial-gradient(circle at 85% 70%,#25184b 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.42;background-image:radial-gradient(1px 1px at 12% 18%,white 98%,transparent),radial-gradient(1px 1px at 76% 24%,white 98%,transparent),radial-gradient(2px 2px at 42% 68%,#a9dfff 98%,transparent),radial-gradient(1px 1px at 88% 82%,white 98%,transparent),radial-gradient(1px 1px at 25% 88%,white 98%,transparent);background-size:270px 240px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,42px);background:rgba(8,11,28,.76);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:.16em}.brand span{color:var(--blue)}.status{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;max-width:1240px;margin:auto;padding:24px clamp(14px,3vw,32px) 70px}
+nav,.panel,.hero,.planet-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);box-shadow:0 18px 60px #0003}
+nav{padding:12px;height:max-content;position:sticky;top:78px}nav button{display:flex;width:100%;text-align:left;margin:4px 0;padding:12px;border:0;border-radius:13px;background:transparent;color:var(--muted);font:inherit;cursor:pointer}nav button.active,nav button:hover{background:#718cff20;color:var(--text)}
+main{min-width:0}.view{display:none}.view.active{display:block}.hero{padding:clamp(22px,5vw,48px);position:relative;overflow:hidden;min-height:290px}.eyebrow{color:var(--blue);letter-spacing:.18em;text-transform:uppercase;font-size:11px;font-weight:700}h1{font-size:clamp(32px,6vw,58px);line-height:1.05;margin:12px 0}h2{margin:0 0 14px;font-size:23px}.sub{color:var(--muted);max-width:560px}.core{position:absolute;width:190px;height:190px;right:7%;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8fbff,#79d9ff 8%,#5965d8 27%,#251b67 58%,transparent 72%);filter:drop-shadow(0 0 35px #70bfff88);animation:float 6s ease-in-out infinite}.core:after{content:"";position:absolute;inset:-18px;border:1px solid #91dfff66;border-radius:50%;transform:rotate(-24deg) scaleY(.34);box-shadow:0 0 25px #78bfff55}@keyframes float{50%{transform:translateY(calc(-50% - 12px)) scale(1.04)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 24px}.stat{padding:17px}.stat strong{display:block;font-size:26px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}
+.panel{padding:20px;margin:16px 0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}button,.btn{cursor:pointer;border:1px solid #8edfff55;border-radius:13px;padding:11px 16px;background:linear-gradient(110deg,#357cb7,#6755bd);color:white;font:600 14px system-ui}.secondary{background:#ffffff0a;border-color:var(--line);color:var(--text)}button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.planet-card{padding:17px;min-height:150px}.planet-orb{width:55px;height:55px;border-radius:50%;margin-bottom:12px;background:radial-gradient(circle at 32% 28%,#fff,#9bdfff 13%,#5264c9 45%,#171b52 75%);box-shadow:0 0 22px #7edaff66}.planet-card h3{margin:0 0 4px}.muted{color:var(--muted);font-size:13px}
+.map{height:430px;position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:radial-gradient(ellipse at center,#1b2856,#0a1028 65%,#070a19)}.map:before,.map:after{content:"";position:absolute;border:1px solid #80cfff35;border-radius:50%;inset:12% 18%;transform:rotate(-25deg)}.map:after{inset:25% 5%;transform:rotate(34deg)}
+.map-star{position:absolute;width:13px;height:13px;border:0;border-radius:50%;padding:0;background:#9be6ff;box-shadow:0 0 8px 4px #75cfff88;z-index:2}.map-star:after{content:"";position:absolute;inset:-8px;border:1px solid #8ddcff55;border-radius:50%}.map-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);z-index:1}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}input{width:100%;max-width:360px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#090e25;color:var(--text);font:inherit}
+footer{text-align:center;color:#7886a9;font-size:12px;padding:24px}
+.guide-backdrop{position:fixed;inset:0;z-index:20;background:#030615dd;display:grid;place-items:center;padding:18px}.guide{width:min(500px,100%);padding:28px;border:1px solid #83cfff66;border-radius:24px;background:linear-gradient(145deg,#18234b,#0c1028);box-shadow:0 20px 100px #000b}.guide h2{font-size:26px}.dots{display:flex;gap:6px;margin:18px 0}.dots i{width:24px;height:4px;border-radius:5px;background:#ffffff25}.dots i.on{background:var(--blue)}
+@media(max-width:720px){.layout{grid-template-columns:1fr;padding-top:14px}nav{position:static;display:flex;overflow:auto;gap:4px;padding:7px}nav button{white-space:nowrap;width:auto;margin:0;padding:9px 12px}.core{width:105px;height:105px;right:5%;top:65%;opacity:.8}.hero{min-height:300px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="brand">NEXUS <span>∞</span></div><div class="status" id="clock">СИСТЕМА ГОТОВА</div></header>
+<div class="layout">
+<nav aria-label="Основная навигация">
+<button class="active" data-view="home">⌂　Центр управления</button>
+<button data-view="atlas">✧　Атлас планет</button>
+<button data-view="map">◎　Галактическая карта</button>
+<button data-view="profile">◉　Профиль пилота</button>
+<button id="guideOpen">?　Гид по вселенной</button>
+</nav>
+<main>
+<section class="view active" id="home">
+<div class="hero"><div class="eyebrow">Цифровая вселенная · версия 4.0</div><h1>Твоя вселенная<br>начинается здесь.</h1><p class="sub">Исследуй неизвестные миры, создавай собственные планеты и собирай карту открытий. Это только начало большого путешествия.</p><div class="actions"><button id="quickGenerate">＋ Открыть новую планету</button><button class="secondary" data-goto="map">Исследовать карту</button></div><div class="core" aria-hidden="true"></div></div>
+<div class="stats"><div class="panel stat"><strong id="countStat">0</strong><span>Открыто планет</span></div><div class="panel stat"><strong>∞</strong><span>Возможностей</span></div><div class="panel stat"><strong id="pilotStat">Пилот</strong><span>Твой позывной</span></div></div>
+<div class="panel"><h2>Последние открытия</h2><div id="recent" class="grid"><p class="muted">Пока здесь тихо. Создай первую планету в Атласе.</p></div></div>
+</section>
+<section class="view" id="atlas"><div class="eyebrow">База исследователя</div><h1>Атлас планет</h1><p class="sub">Каждая генерация открывает новый мир и добавляет его на твою галактическую карту.</p><div class="panel"><button id="generate">✦ Сгенерировать планету</button><p class="muted">Открытые миры сохраняются на этом устройстве.</p></div><div id="planetList" class="grid"></div></section>
+<section class="view" id="map"><div class="eyebrow">Навигационная система</div><h1>Галактическая карта</h1><p class="sub">Точки на карте — твои открытия. Нажми на любую, чтобы узнать о планете.</p><div class="map" id="galaxyMap"><div class="map-empty" id="mapEmpty">Карта пока не исследована.<br>Открой первую планету в Атласе.</div></div><div class="panel"><strong id="mapCount">0 миров обнаружено</strong><p class="muted">Карта формируется по мере твоих открытий.</p></div></section>
+<section class="view" id="profile"><div class="eyebrow">Идентификация</div><h1>Профиль пилота</h1><div class="panel"><label for="pilotName">Твой позывной</label><input id="pilotName" maxlength="24" placeholder="Например, Explorer"><div class="actions"><button id="saveProfile">Сохранить профиль</button></div><p class="muted" id="profileMessage">Имя хранится только в этом браузере.</p></div><div class="panel"><h2>Параметры экспедиции</h2><p class="muted">Версия оболочки: NEXUS ∞ 4.0<br>Режим: локальное исследование<br>Хранилище: устройство пилота</p><button class="secondary" id="guideAgain">Повторить вступительный гид</button></div></section>
+</main>
+</div>
+<footer>NEXUS ∞ · Создано для любознательных исследователей</footer>
+<div id="guideLayer" class="guide-backdrop" hidden><div class="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="eyebrow">ПЕРВЫЙ ЗАПУСК · NEXUS ∞</div><h2 id="guideTitle">Добро пожаловать, исследователь!</h2><p id="guideText" class="sub">Это твоя собственная цифровая вселенная. Давай познакомимся с ней.</p><div class="dots" id="guideDots"><i class="on"></i><i></i><i></i><i></i></div><div class="actions"><button class="secondary" id="guideSkip">Пропустить</button><button id="guideNext">Далее →</button></div></div></div>
+<script>
+(()=>{
+const KEY='nexus.infinity.v4', PROFILE='nexus.pilot.v1', SEEN='nexus.guide.seen';
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}};
+let planets=read(),step=0;
+const names=['Эларион','Нова-Кай','Селестра','Аурелис','Велория','Кассиопея','Люмен','Орион-7','Миралис','Зефир'];
+const types=['Кристаллический мир','Океаническая планета','Ледяная планета','Пустынный мир','Лесная планета','Газовый гигант'];
+const climates=['Мягкий климат','Полярное сияние','Тёплые океаны','Сухие каньоны','Вечная весна','Штормовая атмосфера'];
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(planets))}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function card(p){return '<article class="planet-card"><div class="planet-orb"></div><h3>'+escapeHTML(p.name)+'</h3><div class="muted">'+escapeHTML(p.type)+'</div><p class="muted">'+escapeHTML(p.climate)+'</p></article>'}
+function render(){
+$('countStat').textContent=planets.length;$('mapCount').textContent=planets.length+' миров обнаружено';
+$('planetList').innerHTML=planets.length?planets.slice().reverse().map(card).join(''):'<p class="muted">Здесь появятся твои открытия. Создай первую планету!</p>';
+$('recent').innerHTML=planets.length?planets.slice(-3).reverse().map(card).join(''):'<p class="muted">Пока здесь тихо. Создай первую планету в Атласе.</p>';
+const map=$('galaxyMap');map.querySelectorAll('.map-star').forEach(n=>n.remove());$('mapEmpty').hidden=planets.length>0;
+planets.forEach((p,i)=>{const b=document.createElement('button');b.className='map-star';b.style.left=(12+(i*37%76))+'%';b.style.top=(14+(i*53%70))+'%';b.setAttribute('aria-label','Планета '+p.name);b.title=p.name;b.addEventListener('click',()=>alert(p.name+'\n'+p.type+'\n'+p.climate));map.appendChild(b)});
+}
+function generate(){const p={id:Date.now(),name:names[Math.floor(Math.random()*names.length)]+'-'+Math.floor(10+Math.random()*89),type:types[Math.floor(Math.random()*types.length)],climate:climates[Math.floor(Math.random()*climates.length)]};planets.push(p);save();render();show('atlas')}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav [data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.goto)));
+$('generate').addEventListener('click',generate);$('quickGenerate').addEventListener('click',generate);
+const pilot=localStorage.getItem(PROFILE)||'';$('pilotName').value=pilot;$('pilotStat').textContent=pilot||'Пилот';
+$('saveProfile').addEventListener('click',()=>{const n=$('pilotName').value.trim();localStorage.setItem(PROFILE,n);$('pilotStat').textContent=n||'Пилот';$('profileMessage').textContent=n?'Позывной сохранён. Удачной экспедиции!':'Позывной очищен.'});
+const guideTexts=[['Добро пожаловать, исследователь!','Это твоя собственная цифровая вселенная. Здесь ты будешь открывать новые миры и собирать свою коллекцию.'],['Центр управления','На главной странице находятся основные показатели экспедиции и быстрый доступ к открытиям.'],['Атлас и галактическая карта','Создавай планеты в Атласе. Каждая открытая планета появится на твоей карте — нажми на светящуюся точку, чтобы узнать подробности.'],['Твой профиль','Выбери позывной пилота. Твои открытия и имя сохраняются на этом устройстве. Пора начинать путешествие!']];
+function guideOpen(){step=0;guideRender();$('guideLayer').hidden=false}
+function guideRender(){const s=guideTexts[step];$('guideTitle').textContent=s[0];$('guideText').textContent=s[1];$('guideDots').innerHTML=guideTexts.map((_,i)=>'<i class="'+(i===step?'on':'')+'"></i>').join('');$('guideNext').textContent=step===guideTexts.length-1?'Начать путешествие':'Далее →'}
+function guideClose(){ $('guideLayer').hidden=true;localStorage.setItem(SEEN,'1')}
+$('guideOpen').addEventListener('click',guideOpen);$('guideAgain').addEventListener('click',guideOpen);$('guideSkip').addEventListener('click',guideClose);
+$('guideNext').addEventListener('click',()=>{if(step<guideTexts.length-1){step++;guideRender()}else guideClose()});
+if(!localStorage.getItem(SEEN))guideOpen();
+function clock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+' · СИСТЕМА ГОТОВА'}clock();setInterval(clock,30000);
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script>
+</body></html>
