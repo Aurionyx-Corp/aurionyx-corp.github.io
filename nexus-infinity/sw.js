@@ -1,4 +1,4 @@
-const CACHE = "nexus-infinity-v4-11-planet-explorer-2";
+const CACHE = "nexus-infinity-v4-12-space-station";
 const CORE = ["./", "./index.html", "./manifest.json", "./icons/nexus.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
