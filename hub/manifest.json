@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "AURIONYX App Hub",
+  "short_name": "Aurionyx",
+  "description": "Единый центр приложений и цифровых проектов Aurionyx.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#08111f",
+  "theme_color": "#0b1424",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/aurionyx.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
