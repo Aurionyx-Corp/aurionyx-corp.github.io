@@ -1,0 +1,80 @@
+{
+  "updated": "2026-12-04",
+  "apps": [
+    {
+      "id": "nexus-infinity",
+      "name": "NEXUS ∞",
+      "subtitle": "Исследуй собственную цифровую вселенную",
+      "description": "Интерактивная вселенная с планетами, мирами и личным архивом исследователя.",
+      "icon": "✧",
+      "status": "ready",
+      "statusLabel": "Доступно",
+      "platforms": ["web"],
+      "categories": ["web"],
+      "url": "../nexus-infinity/",
+      "action": "Открыть проект",
+      "featured": true
+    },
+    {
+      "id": "study",
+      "name": "Aurionyx Study",
+      "subtitle": "Учебное пространство",
+      "description": "Расписание, учебные материалы и электронная библиотека в одном месте.",
+      "icon": "▤",
+      "status": "ready",
+      "statusLabel": "Доступно",
+      "platforms": ["web", "android"],
+      "categories": ["web", "android"],
+      "url": "../study/",
+      "action": "Открыть приложение"
+    },
+    {
+      "id": "laplayer",
+      "name": "LAPlayer",
+      "subtitle": "Liquid Audio Player",
+      "description": "Музыкальный плеер. Готовим единый выпуск для Android и Windows; ссылки на загрузки появятся после публикации проверенных сборок.",
+      "icon": "♫",
+      "status": "beta",
+      "statusLabel": "Готовится выпуск",
+      "platforms": ["android", "desktop"],
+      "categories": ["android", "desktop"],
+      "action": "Сборка готовится"
+    },
+    {
+      "id": "laiscanner",
+      "name": "LAIScanner",
+      "subtitle": "Liquid AI Scanner",
+      "description": "Концепция сканера документов с распознаванием текста и интеллектуальной обработкой.",
+      "icon": "▧",
+      "status": "soon",
+      "statusLabel": "В разработке",
+      "platforms": ["android"],
+      "categories": ["android"],
+      "action": "Скоро"
+    },
+    {
+      "id": "laipdfreader",
+      "name": "LAIPDFReader",
+      "subtitle": "Liquid AI PDF Reader",
+      "description": "Читалка PDF-документов с удобной навигацией и дополнительными инструментами.",
+      "icon": "▤",
+      "status": "soon",
+      "statusLabel": "В разработке",
+      "platforms": ["android"],
+      "categories": ["android"],
+      "action": "Скоро"
+    },
+    {
+      "id": "ladevice-tycoon",
+      "name": "LADevice Tycoon",
+      "subtitle": "Build your device empire",
+      "description": "Игровая концепция о создании устройств и развитии собственной технологической компании.",
+      "icon": "◇",
+      "status": "soon",
+      "statusLabel": "В разработке",
+      "platforms": ["android"],
+      "categories": ["android"],
+      "action": "Скоро"
+    }
+  ]
+}
