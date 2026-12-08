@@ -65,7 +65,7 @@ Keep v0.1 as a single Android/Kotlin library module to minimize dependency and p
 ## API shape (illustrative, not yet published)
 
 - `AurionyxContractVersion.MAJOR` and `MINOR`
-- `AurionyxApps.LA_PLAYER_PACKAGE`, `LDock_PACKAGE`, `LA_FILES_PACKAGE`, `MEDITATION_PACKAGE`
+- `AurionyxApps.LA_PLAYER_PACKAGE`, `LDOCK_PACKAGE`, `LA_FILES_PACKAGE`, `MEDITATION_PACKAGE`
 - `AurionyxActions.ACTION_PLAY_AT`
 - `MediaHandoff.createIntent(context, contentUri, mimeType, title?, positionMs?)`
 - `MediaHandoff.parse(intent, contentResolver): Result<ValidatedMediaHandoff>`
