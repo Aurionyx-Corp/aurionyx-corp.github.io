@@ -1,0 +1,111 @@
+# AURIONYX Inter-App Contract
+Version: 1.0-draft
+Status: Architecture baseline; not yet an end-to-end tested integration.
+
+This document defines the shared Android integration rules for the AURIONYX apps. Each app remains independently installable. Integration is opt-in and must not silently move private user data between apps.
+
+## 1. App identities
+
+| App | Android application ID | Responsibility |
+|---|---|---|
+| LAPlayer | `com.aurionyx.laplayer` | Music and media playback |
+| LDock | `com.aurionyx.ldock` | Dashboard and cross-app controls |
+| LAFiles | `com.aurionyx.lafiles` | Files and documents |
+| Meditation ∞ | `com.aurionyx.meditation` | Launcher / environment |
+
+The application ID is the installed package identity. Kotlin/Java source namespaces may differ and must not be guessed from the application ID. For example, the currently declared LAPlayer media service class is `com.example.service.PlaybackService`.
+
+## 2. Integration principles
+
+1. **Standalone first.** Every app must remain useful if the other apps are absent.
+2. **Explicit actions.** Launch or control another app only in response to a user action or a clearly enabled setting.
+3. **Least privilege.** Request only the package visibility, URI grants, and permissions needed for a feature.
+4. **No raw file paths.** Share files using Android content URIs with temporary read/write grants.
+5. **Versioned contracts.** Keep action names, extra keys, and payload meanings stable; add optional fields rather than changing existing meanings.
+6. **Graceful fallback.** Check whether a target app/service is installed and handle unavailable or incompatible integrations without crashing.
+7. **No hidden synchronization.** Profile, settings, and cloud sync must be separately designed with clear user controls and consent.
+
+## 3. Existing media bridge (LDock ↔ LAPlayer)
+
+The current LDock bridge already defines these identifiers:
+
+- LAPlayer package: `com.aurionyx.laplayer`
+- LAPlayer service component: `com.example.service.PlaybackService`
+- LDock source ID: `com.aurionyx.ldock`
+- Bridge broadcast action: `com.aurionyx.ecosystem.BRIDGE_SIGNAL`
+- LAPlayer actions: `com.aurionyx.laplayer.ACTION_PLAY_AT`, `com.aurionyx.laplayer.ACTION_TRANSPORT_COMMAND`, `com.aurionyx.laplayer.ACTION_STATE_CHANGED`
+
+Existing extra keys include `source`, `signal`, `document_title`, `extra_track_uri`, `extra_track_title`, `extra_position_ms`, `extra_duration_ms`, `extra_artist`, `extra_is_playing`, and `extra_command`.
+
+Existing signal values include `PAUSE`, `RESUME`, and `STATE_SYNC`. Existing transport command values include `play_pause`, `pause`, `play`, `next`, `previous`, and `seek`.
+
+These names are recorded for compatibility; they are not a guarantee that the bridge has passed runtime or device testing. In particular, the MediaBrowserCompat-to-Media3 session connection needs end-to-end validation.
+
+### Required validation before calling the bridge stable
+
+- Confirm the service can be discovered and connected on supported Android versions.
+- Verify playback state and metadata updates in both directions.
+- Verify all transport commands and seek behavior.
+- Verify reconnect behavior after either app is stopped or restarted.
+- Verify that duplicate or self-originated broadcasts cannot cause loops.
+- Verify behavior when LAPlayer is not installed or is an older version.
+
+## 4. Security hardening requirements
+
+The current LDock manifest declares an exported bridge receiver, and the LAPlayer media service is exported. Before expanding the bridge to other apps or treating broadcasts as trusted:
+
+- Protect app-to-app broadcast receivers with an appropriate signature-level permission where feasible, and declare/use that permission consistently.
+- Validate the sender/source and every extra; never treat a plain `source` string as authentication.
+- Prefer explicit intents and explicit component names for commands.
+- Keep exported components limited to the minimum required surface.
+- Do not expose private file paths, credentials, tokens, or personal profile data in intents or logs.
+- Test behavior with unrelated apps attempting to send malformed or unexpected intents.
+
+Do not rely on package name, action string, or a self-reported source ID alone as proof of sender identity.
+
+## 5. File sharing (LAFiles ↔ other apps)
+
+The intended sharing model is Android's Storage Access Framework and/or a non-exported FileProvider that issues temporary URI grants:
+
+- Share a `content://` URI, not an absolute filesystem path.
+- Use `Intent.FLAG_GRANT_READ_URI_PERMISSION`; grant write access only when the user explicitly requests editing.
+- Set an accurate MIME type.
+- Keep URI access scoped to the receiving activity/task and revoke grants when appropriate.
+- Receiving apps must handle missing, expired, or unreadable URIs safely.
+
+The exact LAFiles provider authority and supported share actions must be confirmed from its manifest before implementation.
+
+## 6. App launching and navigation
+
+For app-to-app navigation, prefer explicit package/component targeting when the destination is known. For user-facing file or media handoff, use standard Android intents and content URIs. A future `aurionyx://` deep-link scheme may be introduced only after each app has a documented route table, input validation, and collision checks. It is not part of the active contract yet.
+
+## 7. Shared profile and settings (future phase)
+
+A common Aurionyx Core may later define shared, non-sensitive preferences and account/sync interfaces. Do not create a shared database or silently copy app-private preferences as part of this first integration phase.
+
+Any cloud-backed profile must define:
+- what data is stored and why;
+- whether sign-in is optional;
+- export and deletion behavior;
+- conflict resolution and offline behavior;
+- explicit user consent and per-feature controls.
+
+## 8. Compatibility and versioning
+
+- Contract version uses `MAJOR.MINOR`.
+- A breaking change increments MAJOR.
+- Additive optional fields or actions increment MINOR.
+- Unknown optional fields must be ignored.
+- Unknown actions must be rejected safely.
+- Apps should expose or log their contract version during development diagnostics.
+
+## 9. Rollout order
+
+1. Stabilize and test the existing LDock ↔ LAPlayer media bridge.
+2. Inspect LAFiles provider/share implementation, then add explicit file handoff.
+3. Add Meditation ∞ app discovery/launch integration without requiring other apps.
+4. Design Aurionyx Core profile/settings only after the app-to-app contracts are stable.
+
+## 10. Current status
+
+This is an architecture baseline, not a declaration of completed integration. The existing LDock ↔ LAPlayer bridge is a prototype requiring security review and device testing. LAFiles sharing, Meditation ∞ integration, and shared profile/sync are planned phases.
