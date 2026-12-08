@@ -110,7 +110,6 @@ Any cloud-backed profile must define:
 
 This is an architecture baseline, not a declaration of completed integration. The existing LDock ↔ LAPlayer bridge is a prototype requiring security review and device testing. LAFiles sharing, Meditation ∞ integration, and shared profile/sync are planned phases.
 
-
 ## 11. Verified entry points in the current manifests
 
 These are observations from the current `main` manifests, not promises of a complete integration:
@@ -118,7 +117,6 @@ These are observations from the current `main` manifests, not promises of a comp
 - **LAFiles** declares a FileProvider with authority pattern `${applicationId}.fileprovider`, with URI grants enabled and provider export disabled. Its main activity also declares a `lafiles://` VIEW route. A standard Android SEND/ SEND_MULTIPLE receiving flow is not declared in the inspected manifest yet; implement and test it before advertising share-to-LAFiles support.
 - **Meditation ∞** declares launcher-app visibility through a launcher intent query and exposes a HOME activity (`LauncherActivity`) for Android's default-home selection. This gives it a natural future role as an ecosystem launcher, but does not itself provide app-to-app control APIs.
 - **LDock** currently declares package visibility for LAPlayer and an exported broadcast receiver for the bridge action. That receiver currently checks action names and forwards the intent; it does not authenticate the sender. Treat it as prototype-only until the security hardening in section 4 is implemented.
-
 
 ## 12. Static audit finding: LAPlayer fallback handoff is incomplete
 
@@ -130,7 +128,6 @@ A source inspection found a concrete gap that must be fixed before the LDock ↔
 - The inspected LAPlayer manifest also does not declare a broadcast receiver for LDock's custom transport-command fallback actions.
 
 Therefore, when a MediaController session connection is unavailable, these fallback paths are not currently established. The next implementation should use a deliberate, explicit activity handoff based on a supported `content://` URI (or add a narrowly scoped, validated receiver), pass position metadata safely, and test both the session and fallback paths. Do not report cross-app playback as working until that test passes.
-
 
 ## 13. First fallback handoff implementation (committed, awaiting CI/device validation)
 
@@ -149,7 +146,6 @@ Commits:
 
 At the time of this update, LAPlayer Android and Windows CI runs are queued/in progress. No device-level test has been performed. This change only closes the track handoff fallback; transport-command broadcast fallback (play/pause/next/previous/seek) remains a separate task and must not be described as complete.
 
-
 ## 14. Transport-command fallback implementation (committed, awaiting validation)
 
 The next fallback layer is now implemented:
@@ -167,7 +163,6 @@ Commits:
 
 This is source-level implementation only. CI and device-level behavior still need confirmation. The service is already exported as a MediaSessionService so external media controllers can connect; custom action fallback is intentionally explicit and package-targeted. Do not treat this as proof of end-to-end interoperability until both apps are installed together and tested on Android.
 
-
 ## 15. LAFiles → LAPlayer audio sharing entry point
 
 A first inbound share path has been added to LAPlayer:
@@ -184,14 +179,12 @@ Commits in LAPlayer feature branch `design/windows-hmos7-redesign`:
 
 Scope: single audio-file sharing is implemented at source level. Multi-file audio sharing, reverse handoff, and on-device chooser/playback verification remain future work. This branch is not merged into LAPlayer `main`.
 
-
 ## LAFiles → LAPlayer: multi-audio share
 
 - LAFiles uses Android Sharesheet with `ACTION_SEND_MULTIPLE` for selected files and advertises `audio/*` when every selected file is audio.
 - LAPlayer declares an `ACTION_SEND_MULTIPLE` / `audio/*` activity filter and reads the granted `EXTRA_STREAM` content URIs.
 - LAPlayer validates each URI as a readable `content://` resource and accepts only audio MIME types before creating a temporary playback queue. It starts with the first accepted track; it does not copy or move source files.
 - This is source-level integration. Runtime validation across Android versions and installed app builds remains required.
-
 
 ## Meditation ∞ launcher integration audit
 
@@ -200,3 +193,35 @@ Scope: single audio-file sharing is implemented at source level. Multi-file audi
 - The current catalog already separates host-installed apps, built-in Meditation features, and guest-runtime entries. Guest entries must only be surfaced when a real guest runtime reports them; the current Android-only roadmap does not imply a working guest OS.
 - First-party LAPlayer, LDock, and LAFiles can therefore appear in the normal installed-app drawer when installed. This is app discovery and launch integration, not yet shared profiles/settings or a common background service.
 - No additional manifest or launcher change was necessary in this audit; the existing generic Android launcher discovery is the safer integration point than hardcoding first-party package names.
+
+## 17. Shared Core feasibility audit (source-level)
+
+A repository-level Gradle audit was performed across the four Android projects. It establishes the following starting point:
+
+- **LAPlayer already has a module named `:shared`.** It is a Kotlin Multiplatform + Compose library with Android and desktop targets. Its current dependency graph includes Compose UI, resources, and coroutines; it is consumed by LAPlayer's Android app. It is an LAPlayer-internal module, not yet a neutral Aurionyx SDK.
+- **LDock, LAFiles, and Meditation ∞ are currently single-app Gradle builds** with only `:app` included in their settings. They do not currently consume a common local Gradle module.
+- **The Android application IDs are already distinct**, while all four inspected app Gradle files declare the Kotlin namespace `com.example`. This is not a blocker for app identity, but it means a future shared library must use its own stable namespace and must not infer app identity from source package names.
+- **The dependency baselines differ.** LAPlayer's app uses its own version catalog and has a different module graph from the three single-app projects. Adding a shared library by a local `includeBuild` or relative project path would couple separate repositories and is not a practical distribution strategy.
+
+### Recommended low-cost design
+
+Do not move LAPlayer's existing `:shared` module into the other projects. Keep it app-local.
+
+Create a separate, neutral **Aurionyx Core Android library** in its own public repository when the contract is ready. Start with a very small, dependency-light API surface:
+
+1. Contract constants and typed intent builders/parsers for documented app-to-app actions.
+2. Shared design tokens and a small set of platform-neutral preference models only where all apps genuinely need them.
+3. Capability/version checks and safe no-op fallbacks when another Aurionyx app is absent.
+4. Unit tests for contract parsing, invalid payloads, and version compatibility.
+
+For distribution, evaluate a free public Git tag/JitPack-based dependency first, with a pinned version and reproducible CI. Keep a manual vendored fallback until each app can build reliably from the published artifact. Avoid introducing a paid service or mandatory cloud account.
+
+### Important boundary: library code is not shared app data
+
+An Android library packaged into multiple apps runs inside each app's separate sandbox. It does **not** automatically create a shared database, shared DataStore, global login, or cross-app live settings. Do not promise those behaviors from the Core SDK alone.
+
+For the first phase, each app should own its local settings and use the Core only for common models, defaults, and explicit handoff contracts. If users later need a truly shared local profile, evaluate a separately secured ContentProvider/broker with narrow read/write APIs and explicit consent. If they need cross-device sync, design an optional backend only after data scope, export, deletion, offline behavior, and cost are clear.
+
+### Audit limits and next gate
+
+This was a Gradle configuration/source audit, not a full build or runtime test of all four apps. Before creating the SDK, define the first two or three exact APIs that at least two apps need, then prototype the library in a dedicated repository and prove that a clean app can consume a pinned version. Do not add Firebase or a login requirement as part of this foundation.
