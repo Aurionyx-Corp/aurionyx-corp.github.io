@@ -118,3 +118,15 @@ These are observations from the current `main` manifests, not promises of a comp
 - **LAFiles** declares a FileProvider with authority pattern `${applicationId}.fileprovider`, with URI grants enabled and provider export disabled. Its main activity also declares a `lafiles://` VIEW route. A standard Android SEND/ SEND_MULTIPLE receiving flow is not declared in the inspected manifest yet; implement and test it before advertising share-to-LAFiles support.
 - **Meditation ∞** declares launcher-app visibility through a launcher intent query and exposes a HOME activity (`LauncherActivity`) for Android's default-home selection. This gives it a natural future role as an ecosystem launcher, but does not itself provide app-to-app control APIs.
 - **LDock** currently declares package visibility for LAPlayer and an exported broadcast receiver for the bridge action. That receiver currently checks action names and forwards the intent; it does not authenticate the sender. Treat it as prototype-only until the security hardening in section 4 is implemented.
+
+
+## 12. Static audit finding: LAPlayer fallback handoff is incomplete
+
+A source inspection found a concrete gap that must be fixed before the LDock ↔ LAPlayer bridge can be considered functional:
+
+- LDock's `playTrackAt` fallback sends `com.aurionyx.laplayer.ACTION_PLAY_AT` to LAPlayer and may attempt to start an activity with that action.
+- The inspected LAPlayer manifest does not declare an intent filter for `ACTION_PLAY_AT`.
+- LAPlayer's current `MainActivity.handleIncomingIntent` handles `ACTION_VIEW` and `ACTION_SEND` with a non-null data URI, but does not handle `ACTION_PLAY_AT`.
+- The inspected LAPlayer manifest also does not declare a broadcast receiver for LDock's custom transport-command fallback actions.
+
+Therefore, when a MediaController session connection is unavailable, these fallback paths are not currently established. The next implementation should use a deliberate, explicit activity handoff based on a supported `content://` URI (or add a narrowly scoped, validated receiver), pass position metadata safely, and test both the session and fallback paths. Do not report cross-app playback as working until that test passes.
