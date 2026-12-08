@@ -166,3 +166,20 @@ Commits:
 - LDock `main`: `82379bb77da7d4e92901e49e260b8c230a85ef99` (service-action fallback)
 
 This is source-level implementation only. CI and device-level behavior still need confirmation. The service is already exported as a MediaSessionService so external media controllers can connect; custom action fallback is intentionally explicit and package-targeted. Do not treat this as proof of end-to-end interoperability until both apps are installed together and tested on Android.
+
+
+## 15. LAFiles → LAPlayer audio sharing entry point
+
+A first inbound share path has been added to LAPlayer:
+
+- LAPlayer now declares an Android `ACTION_SEND` target for `audio/*`.
+- When LAFiles shares one audio file through its existing FileProvider-based chooser, LAPlayer can appear as a compatible destination.
+- LAPlayer reads the URI from `Intent.EXTRA_STREAM` (rather than assuming it is in `Intent.data`) and opens the shared audio as a transient track.
+- The handler does not request persistable URI access for `ACTION_SEND`; it relies on the temporary read grant provided by the sharing app.
+- Existing generic sharing remains available to other apps. No LAFiles files are copied or moved by this handoff.
+
+Commits in LAPlayer feature branch `design/windows-hmos7-redesign`:
+- `5dd59a71d666c52e51e8577116277c2b8c457dc9` — read audio from Android share intent
+- `46025ed9775577fa601811163734d988c4b300ba` — register `audio/*` share target
+
+Scope: single audio-file sharing is implemented at source level. Multi-file audio sharing, reverse handoff, and on-device chooser/playback verification remain future work. This branch is not merged into LAPlayer `main`.
