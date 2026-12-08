@@ -1,0 +1,118 @@
+# Aurionyx Core — v0 Foundation Plan
+
+Status: proposal for implementation; no SDK artifact has been published.
+Target: Android-first, local-first, zero mandatory cloud services.
+
+## Goal
+
+Provide a small shared Android library that makes the existing AURIONYX app integrations consistent without coupling their repositories or moving private data between app sandboxes.
+
+Core is a reusable contract and helper library. It is not a background service, shared database, account system, cloud sync engine, or launcher.
+
+## Apps in scope
+
+| App | Application ID | Initial Core role |
+|---|---|---|
+| LAPlayer | `com.aurionyx.laplayer` | Receive explicit media handoff; expose playback capability |
+| LDock | `com.aurionyx.ldock` | Discover LAPlayer and issue user-requested media commands |
+| LAFiles | `com.aurionyx.lafiles` | Share selected files through temporary content URI grants |
+| Meditation ∞ | `com.aurionyx.meditation` | Discover and launch installed Android apps |
+
+## v0.1 scope
+
+Only three small capabilities are in scope:
+
+1. **Versioned contract constants** — canonical package IDs, action strings, extra keys, and contract version.
+2. **Safe intent helpers** — builders/parsers for documented media handoff and transport actions. Helpers must validate action, URI scheme, MIME type, numeric bounds, and optional fields. They must never silently grant broader URI access.
+3. **Capability discovery** — query whether an expected package/component can handle a documented action, with a safe unavailable result when the app is missing or incompatible.
+
+No app should need to depend on another app's Kotlin namespace. Package IDs and component names are contract data, not inferred from source namespaces.
+
+## Explicitly out of scope
+
+- Shared account, login, or profile
+- Shared database or cross-app DataStore
+- Firebase or any mandatory backend
+- Silent preference migration or synchronization
+- Background polling or hidden broadcasts
+- Cross-device sync
+- UI framework, Compose components, or shared visual theme in v0.1
+- Guest OS emulation
+
+Each app continues to own its private settings and data. A library included in multiple APKs still runs inside separate Android sandboxes and does not create shared storage.
+
+## Proposed module layout
+
+```
+aurionyx-core/
+  core-contract/
+    src/main/java/com/aurionyx/core/contract/
+      AurionyxApps.kt
+      AurionyxActions.kt
+      AurionyxContractVersion.kt
+      MediaHandoff.kt
+      MediaTransportCommand.kt
+      CapabilityResult.kt
+    src/test/
+  README.md
+  LICENSE
+  CHANGELOG.md
+  .github/workflows/android-ci.yml
+```
+
+Keep v0.1 as a single Android/Kotlin library module to minimize dependency and publishing complexity. Do not bring Compose, Firebase, OkHttp, or a database into the core contract module.
+
+## API shape (illustrative, not yet published)
+
+- `AurionyxContractVersion.MAJOR` and `MINOR`
+- `AurionyxApps.LA_PLAYER_PACKAGE`, `LDock_PACKAGE`, `LA_FILES_PACKAGE`, `MEDITATION_PACKAGE`
+- `AurionyxActions.ACTION_PLAY_AT`
+- `MediaHandoff.createIntent(context, contentUri, mimeType, title?, positionMs?)`
+- `MediaHandoff.parse(intent, contentResolver): Result<ValidatedMediaHandoff>`
+- `MediaTransportCommand.toExplicitServiceIntent(context, command)`
+- `AurionyxCapabilities.canHandle(context, packageName, action, mimeType?)`
+
+The implementation must use explicit package/component targeting for commands, validate incoming content URIs, and avoid treating a broadcast's `source` extra as sender authentication. Any exported receiver/service must be reviewed separately for permissions and sender validation.
+
+## Distribution strategy
+
+1. Create a dedicated public repository named `Aurionyx-Core` when repository creation is available and approved by the project owner.
+2. Add unit tests and a minimal Android CI build before publishing.
+3. Publish a tagged, pinned version through a free Maven/JitPack-compatible route only after a clean consumer app can resolve and build it.
+4. Keep a vendored/manual fallback until all four repositories consume the same pinned artifact successfully.
+5. Do not change application IDs or merge unrelated feature branches as part of SDK adoption.
+
+No paid service, credential, signing certificate, or Firebase configuration is required for this phase.
+
+## Adoption order
+
+1. Build and test the library independently.
+2. Integrate into LDock and LAPlayer first, since they share the most concrete media contract.
+3. Integrate URI-sharing helpers into LAFiles after FileProvider behavior is verified.
+4. Keep Meditation ∞ on Android's standard launcher discovery until it has a concrete need for additional Core APIs.
+5. Remove duplicate constants only after the consuming app builds and tests pass.
+
+## Required tests
+
+- Known and unknown contract versions
+- Missing target app / missing component
+- Invalid action and unknown transport command
+- Non-content URI, unreadable URI, and unsupported MIME type
+- Negative and excessively large seek positions
+- Optional/missing metadata
+- URI grant flags remain least-privilege
+- Compatibility with the currently documented LAPlayer service and activity entry points
+
+## Acceptance gates
+
+The Core is not considered ready until:
+- a clean Android library build succeeds;
+- unit tests pass;
+- at least one independent app consumes a pinned version from a clean CI environment;
+- a second app consumes the same version without copying source files;
+- the existing integration contract remains backward-compatible;
+- runtime handoff tests pass on actual Android devices.
+
+## Current limitations
+
+The existing inter-app work is source-level and has not been fully validated on physical devices. The LAPlayer Windows/Android preview builds do not prove cross-app runtime interoperability. The LAPlayer feature branch `design/windows-hmos7-redesign` remains separate from `main`; its PR must not be merged without explicit project-owner approval.
