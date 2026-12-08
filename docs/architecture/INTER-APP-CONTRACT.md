@@ -183,3 +183,11 @@ Commits in LAPlayer feature branch `design/windows-hmos7-redesign`:
 - `46025ed9775577fa601811163734d988c4b300ba` — register `audio/*` share target
 
 Scope: single audio-file sharing is implemented at source level. Multi-file audio sharing, reverse handoff, and on-device chooser/playback verification remain future work. This branch is not merged into LAPlayer `main`.
+
+
+## LAFiles → LAPlayer: multi-audio share
+
+- LAFiles uses Android Sharesheet with `ACTION_SEND_MULTIPLE` for selected files and advertises `audio/*` when every selected file is audio.
+- LAPlayer declares an `ACTION_SEND_MULTIPLE` / `audio/*` activity filter and reads the granted `EXTRA_STREAM` content URIs.
+- LAPlayer validates each URI as a readable `content://` resource and accepts only audio MIME types before creating a temporary playback queue. It starts with the first accepted track; it does not copy or move source files.
+- This is source-level integration. Runtime validation across Android versions and installed app builds remains required.
