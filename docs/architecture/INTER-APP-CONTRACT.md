@@ -148,3 +148,21 @@ Commits:
 - LDock `main`: `3da203a46c749dca02ed6ddb615b84874d029bbf` (URI grant and honest fallback result)
 
 At the time of this update, LAPlayer Android and Windows CI runs are queued/in progress. No device-level test has been performed. This change only closes the track handoff fallback; transport-command broadcast fallback (play/pause/next/previous/seek) remains a separate task and must not be described as complete.
+
+
+## 14. Transport-command fallback implementation (committed, awaiting validation)
+
+The next fallback layer is now implemented:
+
+- LAPlayer's playback service accepts explicit service actions for play, pause, next, previous, and seek.
+- Seek position is passed as a non-negative millisecond value and safely read from the incoming service intent.
+- LDock uses its connected media session when available; if that connection is unavailable, it targets LAPlayer's exported playback service directly with the matching action.
+- Reader auto-silence uses the same pause/play fallback instead of relying only on a broadcast that LAPlayer does not consume.
+- The fallback no longer depends on the unimplemented `ACTION_TRANSPORT_COMMAND` broadcast receiver.
+
+Commits:
+- LAPlayer feature branch `design/windows-hmos7-redesign`: `f2569a6468ed824ae04f1728d967501ed437726f` (service transport actions)
+- LAPlayer feature branch `design/windows-hmos7-redesign`: `d6054a151c2c5bd16ea34d7768a58f4504128504` (nullable-safe seek extra handling)
+- LDock `main`: `82379bb77da7d4e92901e49e260b8c230a85ef99` (service-action fallback)
+
+This is source-level implementation only. CI and device-level behavior still need confirmation. The service is already exported as a MediaSessionService so external media controllers can connect; custom action fallback is intentionally explicit and package-targeted. Do not treat this as proof of end-to-end interoperability until both apps are installed together and tested on Android.
