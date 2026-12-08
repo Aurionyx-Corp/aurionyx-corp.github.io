@@ -191,3 +191,12 @@ Scope: single audio-file sharing is implemented at source level. Multi-file audi
 - LAPlayer declares an `ACTION_SEND_MULTIPLE` / `audio/*` activity filter and reads the granted `EXTRA_STREAM` content URIs.
 - LAPlayer validates each URI as a readable `content://` resource and accepts only audio MIME types before creating a temporary playback queue. It starts with the first accepted track; it does not copy or move source files.
 - This is source-level integration. Runtime validation across Android versions and installed app builds remains required.
+
+
+## Meditation ∞ launcher integration audit
+
+- Meditation ∞ uses application ID `com.aurionyx.meditation` and exposes a standard Android HOME activity.
+- The launcher drawer discovers installed Android launcher activities through `ACTION_MAIN` + `CATEGORY_LAUNCHER`, and launches them through explicit component intents with package-launch fallback.
+- The current catalog already separates host-installed apps, built-in Meditation features, and guest-runtime entries. Guest entries must only be surfaced when a real guest runtime reports them; the current Android-only roadmap does not imply a working guest OS.
+- First-party LAPlayer, LDock, and LAFiles can therefore appear in the normal installed-app drawer when installed. This is app discovery and launch integration, not yet shared profiles/settings or a common background service.
+- No additional manifest or launcher change was necessary in this audit; the existing generic Android launcher discovery is the safer integration point than hardcoding first-party package names.
