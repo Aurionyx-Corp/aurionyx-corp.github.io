@@ -109,3 +109,12 @@ Any cloud-backed profile must define:
 ## 10. Current status
 
 This is an architecture baseline, not a declaration of completed integration. The existing LDock ↔ LAPlayer bridge is a prototype requiring security review and device testing. LAFiles sharing, Meditation ∞ integration, and shared profile/sync are planned phases.
+
+
+## 11. Verified entry points in the current manifests
+
+These are observations from the current `main` manifests, not promises of a complete integration:
+
+- **LAFiles** declares a FileProvider with authority pattern `${applicationId}.fileprovider`, with URI grants enabled and provider export disabled. Its main activity also declares a `lafiles://` VIEW route. A standard Android SEND/ SEND_MULTIPLE receiving flow is not declared in the inspected manifest yet; implement and test it before advertising share-to-LAFiles support.
+- **Meditation ∞** declares launcher-app visibility through a launcher intent query and exposes a HOME activity (`LauncherActivity`) for Android's default-home selection. This gives it a natural future role as an ecosystem launcher, but does not itself provide app-to-app control APIs.
+- **LDock** currently declares package visibility for LAPlayer and an exported broadcast receiver for the bridge action. That receiver currently checks action names and forwards the intent; it does not authenticate the sender. Treat it as prototype-only until the security hardening in section 4 is implemented.
