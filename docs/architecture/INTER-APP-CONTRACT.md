@@ -130,3 +130,21 @@ A source inspection found a concrete gap that must be fixed before the LDock ↔
 - The inspected LAPlayer manifest also does not declare a broadcast receiver for LDock's custom transport-command fallback actions.
 
 Therefore, when a MediaController session connection is unavailable, these fallback paths are not currently established. The next implementation should use a deliberate, explicit activity handoff based on a supported `content://` URI (or add a narrowly scoped, validated receiver), pass position metadata safely, and test both the session and fallback paths. Do not report cross-app playback as working until that test passes.
+
+
+## 13. First fallback handoff implementation (committed, awaiting CI/device validation)
+
+The first targeted fix is now committed:
+
+- LAPlayer's `MainActivity` handles `com.aurionyx.laplayer.ACTION_PLAY_AT`.
+- The LAPlayer manifest registers that action on its exported main activity.
+- The receiver accepts only a readable `content://` URI, checks that it can open the URI, creates a transient track, and opens the player.
+- LDock now sends the URI as intent data and includes `FLAG_GRANT_READ_URI_PERMISSION`.
+- LDock no longer sends an unsupported `ACTION_PLAY_AT` broadcast and reports an error if the activity handoff cannot be launched.
+
+Commits:
+- LAPlayer feature branch `design/windows-hmos7-redesign`: `8e80a11992f937cae9234ecb3235bc2602c39e89` (activity handler)
+- LAPlayer feature branch `design/windows-hmos7-redesign`: `20478cff4350a31e9f89173a770180ffd701deab` (manifest route)
+- LDock `main`: `3da203a46c749dca02ed6ddb615b84874d029bbf` (URI grant and honest fallback result)
+
+At the time of this update, LAPlayer Android and Windows CI runs are queued/in progress. No device-level test has been performed. This change only closes the track handoff fallback; transport-command broadcast fallback (play/pause/next/previous/seek) remains a separate task and must not be described as complete.
