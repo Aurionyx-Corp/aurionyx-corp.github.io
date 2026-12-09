@@ -153,3 +153,19 @@ The inherited LAPlayer service implementation was inspected at `app/src/main/jav
 - The service's documented MediaSession controls remain the preferred LDock path. The direct service commands are a fallback only; runtime behavior and Android-version restrictions still require physical-device testing.
 
 This closes the source-level action-name audit. It does not establish sender authentication or runtime compatibility. The next security decision is whether to retain the exported service for MediaBrowser compatibility while limiting custom commands, or move fallback control to validated MediaSession transport controls only.
+
+### Inter-app trust-boundary decision — recommended, pending implementation
+
+The manifest review confirms that LAPlayer's `PlaybackService` is exported and has no service-level permission, while its intent filters advertise Media3 and legacy MediaBrowser service discovery. This is a broad external entry point. The current LDock fallback starts that service directly with custom `com.example.ACTION_*` actions; any installed app able to address the component may attempt the same actions.
+
+A signature-level permission is not a practical immediate fix for the current two-app setup unless both apps are signed with the same signing identity. No shared release signing identity is currently established, and the project must not assume one.
+
+**Recommended v0.1 policy:**
+
+1. Keep the exported media service only as required for Android MediaBrowser/MediaSession interoperability; do not treat exported status as authentication.
+2. Make MediaSession transport controls the sole cross-app playback-control path (play, pause, next, previous, seek). Remove LDock's direct service-start fallback to custom action strings once MediaSession behavior is verified on devices.
+3. If LDock cannot connect to the session, fail safely: retry/reconnect or offer to open LAPlayer. Do not silently claim that playback was paused/resumed, and do not use an unauthenticated service command as a fallback.
+4. Keep the `ACTION_PLAY_AT` activity handoff explicit and package-targeted, with a readable `content://` URI and temporary read grant. Validate the URI and metadata in LAPlayer before use.
+5. Treat exported bridge broadcasts as non-authoritative UI hints only. The `source` extra is not proof of sender identity; do not let it authorize actions or mutate trusted playback state.
+
+This is an architecture recommendation, not a code change. It should be implemented only after MediaSession connection and control have been exercised on supported Android versions and the failure UX is defined. The source audit still does not substitute for physical-device testing.
