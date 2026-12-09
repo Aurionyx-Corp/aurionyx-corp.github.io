@@ -257,3 +257,63 @@ These application IDs are release identity and must remain unchanged for in-plac
 A candidate is **not update-ready** until all mandatory checks above pass for that app. If identity, signature, versionCode, SDK/ABI compatibility, or upgrade-path validation cannot be proven, block the release and show a clear update-unavailable message rather than asking the user to uninstall the existing app.
 
 No application source code or signing configuration was changed as part of this documentation update. Physical-device upgrade tests remain pending.
+
+
+### Provisional v0.1 inter-app contract matrix — 2026-12-09
+
+This matrix records source-observed values for implementation planning. It is **provisional**: it does not make the current bridge safe or device-validated. Freeze the API only after the receiver validation gap and LDock fallback/broadcast issues above are fixed.
+
+#### Stable app identities and discovery
+
+| Item | Source-observed value | Contract rule |
+|---|---|---|
+| LAPlayer application ID | `com.aurionyx.laplayer` | Stable app identity; do not change for updates |
+| LDock application ID | `com.aurionyx.ldock` | Stable app identity; do not change for updates |
+| LAFiles application ID | `com.aurionyx.lafiles` | Stable app identity; do not change for updates |
+| LAPlayer MediaBrowser discovery action | `android.media.browse.MediaBrowserService` | Discover the service by action/package query; do not make the implementation class a public API constant |
+| LAPlayer current service implementation class | `com.example.service.PlaybackService` | Implementation detail only; avoid requiring consumers to hardcode it |
+| LAPlayer explicit handoff action | `com.aurionyx.laplayer.ACTION_PLAY_AT` | Versioned activity handoff action, package-targeted to LAPlayer |
+
+#### ACTION_PLAY_AT handoff payload
+
+| Field | Exact source-observed value | Required behavior |
+|---|---|---|
+| Intent action | `com.aurionyx.laplayer.ACTION_PLAY_AT` | Exact match |
+| Target package | `com.aurionyx.laplayer` | Set explicit package target |
+| Intent data | Track `content://` URI | Keep URI as opaque provider-issued value |
+| URI extra | `extra_track_uri` | Same URI as data; receiver may use it as preferred source |
+| Title extra | `extra_track_title` | Optional untrusted display text; bound length and normalize |
+| Position extra | `extra_position_ms` | Optional; clamp to non-negative and valid track duration when known |
+| Grant flag | `Intent.FLAG_GRANT_READ_URI_PERMISSION` | Temporary read access only; never grant write or persist access by default |
+
+The source currently confirms LDock sends the above action, package, data URI, extras, and read-grant flag. LAPlayer's receiver accepts the URI from `extra_track_uri` (preferred) or Intent data and verifies that it can be opened. **Current receiver gap:** the dedicated ACTION_PLAY_AT branch does not check `ContentResolver.getType(uri)` for `audio/*`, although the multi-share path does. Do not mark the handoff contract implementation-ready until the receiver independently rejects unsupported/non-audio MIME types (with an explicit policy for providers returning null MIME).
+
+#### Media control contract
+
+- Use the connected MediaBrowser/MediaSession and standard transport controls for play, pause, next, previous, and seek.
+- Do not publish the current `com.example.ACTION_*` service-start strings as the Core API. They are legacy implementation details accepted by an exported service without a service-level permission; LDock's current fallback path should be removed only after MediaSession behavior and failure UX are verified on devices.
+- Two position keys currently exist in different legacy paths and must remain distinct until the legacy service fallback is removed:
+  - Activity handoff position: `extra_position_ms`.
+  - Legacy service seek position: `com.aurionyx.laplayer.extra.POSITION_MS`.
+- Core should expose a typed position field internally and serialize it only at the appropriate boundary. Do not reuse one extra key for both protocols.
+
+#### File URI sharing contract
+
+- LAFiles currently declares a non-exported AndroidX FileProvider with authority `${applicationId}.fileprovider`; LAPlayer declares its own non-exported provider with authority `${applicationId}.provider`.
+- Provider authorities are app-specific implementation details. Core must not hardcode either authority, construct another app's content URI, or assume the two apps share a provider.
+- The sending app obtains a URI from its own FileProvider and grants temporary read access to the receiving app for that specific URI. The receiving app validates scheme, readability, and expected MIME type.
+- Do not persist URI permission unless a separately designed workflow explicitly requires it and the provider supports it.
+
+#### Trust and compatibility status
+
+| Contract element | Source status | Before stable adoption |
+|---|---|---|
+| App package IDs | Confirmed in Gradle source | Keep stable; verify merged release APK metadata |
+| ACTION_PLAY_AT action and extras | Confirmed in LDock sender and LAPlayer receiver | Add receiver MIME validation and unit/instrumentation tests |
+| Temporary read URI grant | Confirmed in LDock sender and LAFiles provider pattern | Test real provider-to-player handoff and revocation/lifetime behavior |
+| MediaBrowser discovery | Confirmed in manifests and LDock bridge | Test connection, reconnection, controls, and OS-version behavior on devices |
+| Legacy service commands | Matching strings observed, but exported unauthenticated endpoint | Deprecate; do not include as the stable Core transport API |
+| Broadcast state hints | Exported and caller-spoofable | Keep non-authoritative; never mutate trusted playback or auto-resume state |
+| Provider authorities | App-specific manifest placeholders | Never share or hardcode as ecosystem-wide constants |
+
+No source code was changed in this step. This is a contract-planning addition based on read-only source inspection; implementation, CI consumer tests, and physical-device validation remain outstanding.
