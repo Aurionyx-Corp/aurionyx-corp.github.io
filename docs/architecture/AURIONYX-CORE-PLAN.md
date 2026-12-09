@@ -169,3 +169,17 @@ A signature-level permission is not a practical immediate fix for the current tw
 5. Treat exported bridge broadcasts as non-authoritative UI hints only. The `source` extra is not proof of sender identity; do not let it authorize actions or mutate trusted playback state.
 
 This is an architecture recommendation, not a code change. It should be implemented only after MediaSession connection and control have been exercised on supported Android versions and the failure UX is defined. The source audit still does not substitute for physical-device testing.
+
+
+### LAPlayer activity handoff audit — 2026-12-09
+
+The feature-branch MainActivity.kt and AndroidManifest.xml were reviewed.
+
+- MainActivity handles the initial launch intent in onCreate and subsequent intents in onNewIntent. The manifest declares launchMode=singleTop, so a repeated handoff to the existing top activity is routed through onNewIntent and passed to the same handler.
+- For com.aurionyx.laplayer.ACTION_PLAY_AT, the handler accepts a URI from extra_track_uri (preferred) or Intent.data, requires the content scheme, and verifies readability by opening an asset file descriptor before constructing a track.
+- The handler clamps negative duration and position values to zero and delays an optional seek until after starting playback.
+- GAP FOUND: unlike the ACTION_SEND_MULTIPLE path, the dedicated ACTION_PLAY_AT path does not query the content resolver MIME type or require it to start with audio/. A readable non-audio content:// URI can therefore pass the current validation and be handed to the audio playback path. Core's planned MediaHandoff.parse MIME validation must be mirrored by LAPlayer's receiving boundary; the receiver must independently validate untrusted incoming intents.
+- The handler currently trusts optional title/artist strings as display metadata. They do not grant access, but should be treated as untrusted text and bounded/normalized before display or persistence.
+- The manifest's singleTop setting and onNewIntent override are present. This is source-level confirmation only; repeated handoff behavior still needs device testing, including the case where another activity is above LAPlayer in the task stack.
+
+Recommended fix before freezing v0.1: resolve MIME type from ContentResolver.getType(incomingUri) and reject unless it is an audio MIME type; consider a safe extension/MIME fallback only if the provider returns no type, and test providers that report generic or missing MIME values. Keep the existing content:// and readable-URI checks. Add tests for non-audio, null MIME, unreadable URI, malformed URI, and valid audio handoff. No source code was changed in this audit.
