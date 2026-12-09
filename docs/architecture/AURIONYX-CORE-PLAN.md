@@ -373,3 +373,6 @@ This means there is not yet a consistent automated Android release gate across t
 ### Dedicated repository created and v0.1 scaffold started — 2026-12-09
 
 The public repository `Aurionyx-Corp/Aurionyx-Core` now exists on `main`. Initial contents include a single Android library module (`core-contract`), versioned app/action constants, a package capability helper, a least-privilege media handoff builder/parser, initial JVM tests, security notes, and an Android CI workflow. The first CI run is pending at the time of this note. This is a source scaffold only: no Maven/JitPack artifact has been published, no consuming app has been modified, and no physical-device interoperability test has passed. The `MediaHandoff.parse` implementation is intentionally conservative and rejects missing/non-audio MIME types; LAPlayer's receiving Activity must still independently implement and test equivalent validation before the contract is considered safe.
+
+
+**CI follow-up:** the first Android CI attempt failed during Android SDK setup, before Gradle tests/build ran. The workflow was adjusted to use the runner's SDK directly; the subsequent run also failed before any Gradle task was executed. Therefore compilation and unit-test status remain **unverified**. Resolve runner SDK setup and obtain a green CI run before adding consumers or publishing an artifact.
