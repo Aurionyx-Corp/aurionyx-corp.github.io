@@ -343,3 +343,28 @@ All three Gradle files define a release signing configuration that expects a key
 7. Keep preview/debug APKs clearly separate from production releases. Never advertise a debug APK as an in-place update.
 
 **Status:** source configuration inspected; no keystore was read or exposed, no signing secrets were configured, and no upgrade installation was executed in this audit. LDock/LAFiles release-key continuity remains unverified until actual release artifacts and their certificate fingerprints are inspected. Physical-device upgrade tests remain pending.
+
+
+### CI and automated-test coverage audit — 2026-12-09
+
+A repository-tree inspection found the following automation baseline:
+
+| App | Android CI workflow on inspected branch | Existing test source |
+|---|---|---|
+| LAPlayer (design/windows-hmos7-redesign) | Android build workflow and Windows desktop build workflow | Multiple JVM/Robolectric test files; only a minimal instrumented-test scaffold was found |
+| LDock (main) | No `.github/workflows/` directory found | Minimal example JVM/Robolectric and instrumented-test scaffolds |
+| LAFiles (main) | No `.github/workflows/` directory found | Minimal example JVM/Robolectric and instrumented-test scaffolds |
+
+This means there is not yet a consistent automated Android release gate across the ecosystem. The existence of test files is not proof that the relevant tests run in CI, and the current LAPlayer workflow only builds a debug APK with a newly generated temporary debug keystore.
+
+#### Required CI rollout (proposed; not implemented)
+
+1. Add Android build/test workflows for LDock and LAFiles; keep their main branches unchanged until workflow PRs are reviewed.
+2. For all three apps, run Gradle unit tests and assemble the intended build variant; run instrumentation tests on an Android emulator where supported.
+3. Add an artifact-inspection job that records application ID, versionCode, versionName, minSdk, targetSdk, ABI set, and signing-certificate SHA-256 fingerprint.
+4. Reject a release candidate if application ID changes unexpectedly, versionCode does not increase, signing fingerprint differs from the app's approved release fingerprint, or the artifact is unsigned / signed with a debug key.
+5. Add an upgrade-test lane using two sequential builds signed by the same persistent test/release key: install previous build, install candidate over it, launch app, and verify app data remains.
+6. Keep release signing credentials unavailable to pull-request builds from untrusted branches. Use protected GitHub Environments / secrets only for approved release jobs.
+7. Publish preview and release artifacts under distinct names and channels. A successful compile is not an installation-compatibility result.
+
+**Current result:** no application source or workflow files were changed in this audit. LDock and LAFiles have no detected GitHub Actions workflows on their inspected `main` branches; their CI coverage is therefore not established. Device/emulator upgrade testing and stable signing remain release blockers.
