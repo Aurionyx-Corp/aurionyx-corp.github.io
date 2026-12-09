@@ -116,3 +116,29 @@ The Core is not considered ready until:
 ## Current limitations
 
 The existing inter-app work is source-level and has not been fully validated on physical devices. The LAPlayer Windows/Android preview builds do not prove cross-app runtime interoperability. The LAPlayer feature branch `design/windows-hmos7-redesign` remains separate from `main`; its PR must not be merged without explicit project-owner approval.
+
+## Source audit — 2026-12-09
+
+A read-only source review was performed against the current LAPlayer feature branch and the `main` branches of LDock and LAFiles. This is a source audit, not a device/runtime test.
+
+### Confirmed contract alignment
+
+- LDock uses package ID `com.aurionyx.laplayer`, targets `com.aurionyx.laplayer.ACTION_PLAY_AT` explicitly, and includes a `content://` URI plus `FLAG_GRANT_READ_URI_PERMISSION` for first-track handoff.
+- LAPlayer's feature-branch `MainActivity` rejects the ecosystem handoff unless the URI uses the `content` scheme and can be opened for reading.
+- LAFiles creates URIs through its non-exported `FileProvider` and grants temporary read access for open/share actions. Its multi-share helper uses `audio/*` when every selected file is audio.
+- LAPlayer declares the media playback service for Media3 and legacy MediaBrowser discovery. LDock includes the corresponding package visibility queries.
+
+### Security and compatibility cautions
+
+- LDock's `AurionyxBridgeSignalReceiver` is exported without a permission. Its `source` extra is caller-controlled and is not authentication. Treat received state broadcasts as untrusted display hints only; never authorize playback, file access, account changes, or other privileged actions from them.
+- LAPlayer's playback service is exported to support media-session clients. Before treating it as a general command endpoint, audit its inherited `LiquidMediaService` implementation and verify which custom actions it accepts. Prefer documented MediaSession transport controls and explicit, validated activity handoff.
+- LDock's fallback service commands use legacy `com.example.ACTION_*` action strings. Their actual handling must be verified in the LAPlayer service implementation before the fallback is relied on.
+- Android package visibility and `MediaBrowserCompat` behavior can differ by OS version and target SDK; validate discovery and control on physical Android devices.
+- LAFiles' `FileProvider` authority is `${applicationId}.fileprovider`; LAPlayer's authority is `${applicationId}.provider`. Core must not assume a shared provider authority or grant persistence.
+
+### Next implementation gate
+
+1. Inspect the complete `LiquidMediaService` command handling and reconcile the documented transport action names.
+2. Decide whether LDock's exported state receiver can be made signature-permission protected, or replace the broadcast state channel with a less spoofable session-based signal. If broad compatibility is required, keep broadcasts explicitly non-authoritative.
+3. Implement the v0.1 contract library and tests only after these names and trust boundaries are frozen.
+4. Run cross-app tests on a real Android device before declaring the bridge stable.
