@@ -76,7 +76,7 @@ The implementation must use explicit package/component targeting for commands, v
 
 ## Distribution strategy
 
-1. Create a dedicated public repository named `Aurionyx-Core` when repository creation is available and approved by the project owner.
+1. **Completed:** created the dedicated public repository `Aurionyx-Corp/Aurionyx-Core` on 2026-12-09. The initial v0.1 scaffold is being implemented there; publishing remains blocked on CI and consumer validation.
 2. Add unit tests and a minimal Android CI build before publishing.
 3. Publish a tagged, pinned version through a free Maven/JitPack-compatible route only after a clean consumer app can resolve and build it.
 4. Keep a vendored/manual fallback until all four repositories consume the same pinned artifact successfully.
@@ -368,3 +368,8 @@ This means there is not yet a consistent automated Android release gate across t
 7. Publish preview and release artifacts under distinct names and channels. A successful compile is not an installation-compatibility result.
 
 **Current result:** no application source or workflow files were changed in this audit. LDock and LAFiles have no detected GitHub Actions workflows on their inspected `main` branches; their CI coverage is therefore not established. Device/emulator upgrade testing and stable signing remain release blockers.
+
+
+### Dedicated repository created and v0.1 scaffold started — 2026-12-09
+
+The public repository `Aurionyx-Corp/Aurionyx-Core` now exists on `main`. Initial contents include a single Android library module (`core-contract`), versioned app/action constants, a package capability helper, a least-privilege media handoff builder/parser, initial JVM tests, security notes, and an Android CI workflow. The first CI run is pending at the time of this note. This is a source scaffold only: no Maven/JitPack artifact has been published, no consuming app has been modified, and no physical-device interoperability test has passed. The `MediaHandoff.parse` implementation is intentionally conservative and rejects missing/non-audio MIME types; LAPlayer's receiving Activity must still independently implement and test equivalent validation before the contract is considered safe.
