@@ -317,3 +317,29 @@ The source currently confirms LDock sends the above action, package, data URI, e
 | Provider authorities | App-specific manifest placeholders | Never share or hardcode as ecosystem-wide constants |
 
 No source code was changed in this step. This is a contract-planning addition based on read-only source inspection; implementation, CI consumer tests, and physical-device validation remain outstanding.
+
+
+### Android signing and version audit — 2026-12-09
+
+Read-only inspection of the three Android Gradle configurations and the LAPlayer Android CI workflow found:
+
+| App | applicationId | minSdk | Current versionCode / versionName |
+|---|---|---:|---|
+| LAPlayer (feature branch) | `com.aurionyx.laplayer` | 24 | `5 / 5 NEXT` |
+| LDock (main) | `com.aurionyx.ldock` | 24 | `1 / 1.0` |
+| LAFiles (main) | `com.aurionyx.lafiles` | 24 | `1 / 1.0` |
+
+All three Gradle files define a release signing configuration that expects a keystore path and credentials from environment variables, plus a debug signing configuration pointing to a project-local `debug.keystore`. This source configuration alone does not prove that a stable release key exists, is backed up, or is consistently used for published builds.
+
+**Confirmed release blocker for LAPlayer previews:** its current Android workflow generates a fresh temporary debug keystore on every CI run, then builds and uploads a debug APK. Consequently, APKs from separate workflow runs are not guaranteed to share the same signing certificate and cannot be treated as update-compatible. They are previews only, not an update channel.
+
+**Required release policy:**
+1. Keep each app's applicationId stable.
+2. Use one persistent, app-specific release signing identity for every release of that app. Never reuse one app's key for a different app.
+3. Store signing material only in protected GitHub Actions secrets / secure release infrastructure; never commit keystores or send passwords through chat.
+4. Increase each app's `versionCode` monotonically for every published Android update; `versionName` is display text and does not control Android update ordering.
+5. CI must inspect the built APK's application ID, versionCode, minSdk, supported ABIs, and signing certificate fingerprint.
+6. For each release candidate, install the prior signed build, then install the candidate over it; verify Android accepts the update and that app data remains intact. A clean install alone is insufficient.
+7. Keep preview/debug APKs clearly separate from production releases. Never advertise a debug APK as an in-place update.
+
+**Status:** source configuration inspected; no keystore was read or exposed, no signing secrets were configured, and no upgrade installation was executed in this audit. LDock/LAFiles release-key continuity remains unverified until actual release artifacts and their certificate fingerprints are inspected. Physical-device upgrade tests remain pending.
