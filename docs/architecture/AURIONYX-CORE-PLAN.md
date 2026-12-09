@@ -142,3 +142,14 @@ A read-only source review was performed against the current LAPlayer feature bra
 2. Decide whether LDock's exported state receiver can be made signature-permission protected, or replace the broadcast state channel with a less spoofable session-based signal. If broad compatibility is required, keep broadcasts explicitly non-authoritative.
 3. Implement the v0.1 contract library and tests only after these names and trust boundaries are frozen.
 4. Run cross-app tests on a real Android device before declaring the bridge stable.
+
+### Playback service command audit — 2026-12-09
+
+The inherited LAPlayer service implementation was inspected at `app/src/main/java/com/example/data/engine/LiquidMediaService.kt` on `design/windows-hmos7-redesign`.
+
+- `PlaybackService` directly subclasses `LiquidMediaService`; the latter overrides `onStartCommand` and handles `com.example.ACTION_PLAY_PAUSE`, `ACTION_PLAY`, `ACTION_PAUSE`, `ACTION_SEEK`, `ACTION_PREVIOUS`, `ACTION_NEXT`, and `ACTION_STOP`.
+- LDock's fallback command strings match those exact action values. Its seek extra key, `com.aurionyx.laplayer.extra.POSITION_MS`, also matches LAPlayer's `EXTRA_POSITION_MS` constant. The service clamps seek positions to non-negative values.
+- The playback service is declared `android:exported="true"` and has no service-level permission in the inspected manifest. This is needed for external media-session discovery/control in the current architecture, but it also means explicit service start intents are not authenticated by caller identity. Treat custom start-command actions as an interoperability surface, not a privileged API. Do not route sensitive operations through it.
+- The service's documented MediaSession controls remain the preferred LDock path. The direct service commands are a fallback only; runtime behavior and Android-version restrictions still require physical-device testing.
+
+This closes the source-level action-name audit. It does not establish sender authentication or runtime compatibility. The next security decision is whether to retain the exported service for MediaBrowser compatibility while limiting custom commands, or move fallback control to validated MediaSession transport controls only.
