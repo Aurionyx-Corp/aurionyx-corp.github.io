@@ -183,3 +183,37 @@ The feature-branch MainActivity.kt and AndroidManifest.xml were reviewed.
 - The manifest's singleTop setting and onNewIntent override are present. This is source-level confirmation only; repeated handoff behavior still needs device testing, including the case where another activity is above LAPlayer in the task stack.
 
 Recommended fix before freezing v0.1: resolve MIME type from ContentResolver.getType(incomingUri) and reject unless it is an audio MIME type; consider a safe extension/MIME fallback only if the provider returns no type, and test providers that report generic or missing MIME values. Keep the existing content:// and readable-URI checks. Add tests for non-audio, null MIME, unreadable URI, malformed URI, and valid audio handoff. No source code was changed in this audit.
+
+
+### LDock MediaSession and fallback audit — 2026-12-09
+
+The LDock main-branch implementation was reviewed in LAPlayerBridgeImpl.kt, AurionyxBridgeSignalReceiver.kt, MainActivity.kt, and AndroidManifest.xml.
+
+#### Confirmed MediaBrowser flow
+
+- LDock declares package visibility for LAPlayer and the legacy android.media.browse.MediaBrowserService action.
+- LAPlayerBridgeImpl resolves the MediaBrowser service and connects with MediaBrowserCompat. On connection it creates MediaControllerCompat from the session token, registers a callback, and synchronizes current metadata and playback state.
+- Playback-state callbacks update isConnected/isPlaying/position; metadata callbacks update title, artist, URI, and duration. A position ticker estimates progress while playback is active.
+- onConnectionSuspended clears the controller and marks the session disconnected. onConnectionFailed marks it disconnected. The inspected implementation does not schedule an automatic reconnect from either callback; startListening/refreshConnection can initiate a new attempt.
+
+#### Unsafe fallback and optimistic UI state
+
+- togglePlayPause, skipNext, skipPrevious, seekTo, onReaderOpened, and onReaderClosed send explicit startService/startForegroundService commands to LAPlayer when MediaControllerCompat is absent. These use custom com.example.ACTION_* strings against the exported PlaybackService.
+- togglePlayPause immediately flips local isPlaying after attempting the fallback, regardless of whether the service command was accepted or playback actually changed. onReaderOpened/onReaderClosed also optimistically set paused/resumed state after dispatching a command. seekTo optimistically updates the displayed position.
+- This conflicts with the recommended Core trust-boundary policy: do not use unauthenticated service-start commands as a fallback, and do not claim a transport state change without observing it from the MediaSession.
+- Recommended behavior: issue transport controls only through a connected MediaSession; keep the last confirmed state while the command is pending; if no session is available, report unavailable/reconnect or offer to open LAPlayer. For automatic reader silence, only mark pausedByLDock after a confirmed paused state attributable to the LDock request, and only resume when that ownership is still valid.
+
+#### Broadcast trust boundary
+
+- LDock registers a dynamic receiver with RECEIVER_EXPORTED and also declares AurionyxBridgeSignalReceiver as exported without a permission. Both receive ecosystem bridge actions from other apps.
+- handleBridgeSignalIntent ignores broadcasts whose source extra equals LDock's own package to prevent echo loops. The source field is caller-controlled and is not sender authentication.
+- Incoming broadcast extras can directly overwrite LDock's displayed playback metadata/state, set isLaPlayerInstalled=true, and influence pausedByLDock. Therefore, even if broadcasts are intended as display hints, they are currently more than passive hints: they can influence app behavior, including the auto-resume decision after closing a document.
+- Recommended fix: never use exported broadcasts to set authoritative installed/connected/playing state or to grant auto-resume ownership. Derive connection and playback state only from the package check and MediaSession callbacks. If broadcasts remain for lightweight UI hints, isolate their fields and ensure they cannot change pausedByLDock or trigger transport actions.
+
+#### Handoff and manifest observations
+
+- LDock's ACTION_PLAY_AT intent is package-targeted to com.aurionyx.laplayer, sets the content URI as data and in extra_track_uri, and includes FLAG_GRANT_READ_URI_PERMISSION. It does not explicitly include artist or duration metadata in the inspected implementation.
+- LAPlayer package visibility and the ACTION_PLAY_AT query are declared. The receiver activity's own MIME validation gap is documented in the preceding audit section.
+- MainActivity's app entry point itself does not initialize the bridge directly; the bridge is managed through the application container and feature lifecycle.
+
+This remains a read-only source audit. No LDock or LAPlayer application source was changed, and no physical-device MediaSession/reconnect behavior has been tested. These findings should be addressed before the Core contract and transport semantics are frozen.
