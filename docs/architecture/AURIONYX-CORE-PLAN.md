@@ -217,3 +217,43 @@ The LDock main-branch implementation was reviewed in LAPlayerBridgeImpl.kt, Auri
 - MainActivity's app entry point itself does not initialize the bridge directly; the bridge is managed through the application container and feature lifecycle.
 
 This remains a read-only source audit. No LDock or LAPlayer application source was changed, and no physical-device MediaSession/reconnect behavior has been tested. These findings should be addressed before the Core contract and transport semantics are frozen.
+
+
+### Android update/install compatibility gate — 2026-12-09
+
+This section records release requirements for the planned Aurionyx Updates mechanism. It is a release policy, not an implemented updater. No app update client or release manifest is published yet.
+
+#### Source-verified Android identity baseline
+
+| App | Application ID | minSdk | Current source versionCode | Source |
+|---|---|---:|---:|---|
+| LAPlayer | `com.aurionyx.laplayer` | 24 | 5 | `Aurionyx-LAPlayer`, branch `design/windows-hmos7-redesign` |
+| LDock | `com.aurionyx.ldock` | 24 | 1 | `Aurionyx-LDock`, branch `main` |
+| LAFiles | `com.aurionyx.lafiles` | 24 | 1 | `Aurionyx-LAFiles`, branch `main` |
+
+These application IDs are release identity and must remain unchanged for in-place updates. The versionCode values above are a snapshot of inspected source, not a promise that those builds were published. Every subsequent release must use a strictly greater versionCode for that same application ID. Do not compare versionCodes across different apps.
+
+#### Mandatory pre-publication checks
+
+1. **Application ID continuity:** inspect the final merged release manifest and APK metadata; reject a release if its application ID differs from the installed app's ID.
+2. **Signing continuity:** each app must retain its own stable release signing key across all releases. A new/different signing certificate must fail the update gate; Android will reject it as an incompatible update. Never use per-run ephemeral debug keys for public upgradeable releases.
+3. **Version monotonicity:** require new versionCode > latest published versionCode for that app. A lower or equal value blocks publication.
+4. **SDK/device compatibility:** require minSdk not to increase without an explicit migration decision; test the release against supported Android API levels and ABI/device configurations. Do not publish a split or ABI-specific artifact that excludes supported devices.
+5. **Artifact integrity:** verify APK signature, package metadata, SHA-256, artifact size, and manifest fields before making the release visible to the updater.
+6. **Upgrade-path test:** install the previous signed release, retain representative app data, then install the candidate over it. Confirm Android accepts the update, app data remains available, and the app launches and performs a smoke test. A clean install alone is insufficient.
+7. **Rollback discipline:** never silently downgrade an installed app. If rollback is needed, publish a higher versionCode containing the rollback code, signed with the same app key.
+8. **Per-app signing separation:** do not assume LAPlayer, LDock, and LAFiles share a certificate. Verify each app's signing certificate fingerprint independently and store signing materials only in protected CI secrets/secure project storage.
+
+#### Current release-signing status and limitations
+
+- The inspected Gradle files for LAPlayer, LDock, and LAFiles define release signing from a keystore path and environment-provided passwords. This confirms a signing configuration exists in source; it does **not** prove that a stable keystore is present, that CI has the correct secrets, or that published artifacts share the same certificate.
+- The current LAPlayer Android preview workflow has previously used a temporary debug keystore. Such previews are not suitable as a guaranteed in-place upgrade path between workflow runs.
+- Before enabling Android in-app updates, capture and record the SHA-256 certificate fingerprint of each first stable release key, confirm the key is backed up securely, and verify that every future release uses the same key.
+- Keep preview/debug channels separate from stable releases. Never offer a debug-signed APK as an update to a release-signed installation.
+- Android package installer confirmation may still be required. The updater must not claim installation succeeded until the installer/app relaunch confirms it.
+
+#### Release decision
+
+A candidate is **not update-ready** until all mandatory checks above pass for that app. If identity, signature, versionCode, SDK/ABI compatibility, or upgrade-path validation cannot be proven, block the release and show a clear update-unavailable message rather than asking the user to uninstall the existing app.
+
+No application source code or signing configuration was changed as part of this documentation update. Physical-device upgrade tests remain pending.
