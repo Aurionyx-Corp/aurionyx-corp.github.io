@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
+<title>Sky: Children of the Light — игровой обзор | Aurionyx</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+:root{--sky-night:#101d35;--sky-blue:#8ed8ee;--sky-gold:#f5d99b}
+body.sky-page{background:linear-gradient(180deg,#101d35 0%,#1b3150 46%,var(--sand) 100%);color:#f4f7ff}
+.sky-page nav{background:rgba(12,25,47,.78);border-color:rgba(255,255,255,.14)}
+.sky-page nav a,.sky-page .nav-btn,.sky-page .hamburger{color:#f4f7ff}
+.sky-page .mobile-menu{background:rgba(12,25,47,.96)}
+.sky-page .mobile-menu a{color:#f4f7ff}
+.sky-wrap{max-width:1080px;margin:auto;padding:0 22px 70px}
+.sky-hero{position:relative;overflow:hidden;text-align:center;padding:92px 20px 72px;min-height:440px;display:grid;place-content:center}
+.sky-hero:before,.sky-hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+.sky-hero:before{width:360px;height:360px;background:radial-gradient(circle,rgba(142,216,238,.23),transparent 70%);top:-100px;left:5%}
+.sky-hero:after{width:440px;height:440px;background:radial-gradient(circle,rgba(245,217,155,.18),transparent 70%);right:-120px;bottom:-220px}
+.sky-kicker{color:var(--sky-blue);letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:800}
+.sky-hero h1{font-size:clamp(42px,8vw,82px);line-height:1.02;letter-spacing:-.055em;margin:18px auto;max-width:850px;color:#fff}
+.sky-hero p{max-width:680px;margin:0 auto 26px;color:#c9d8ee;font-size:18px;line-height:1.7}
+.sky-pill{display:inline-flex;margin:5px;padding:8px 13px;border:1px solid rgba(255,255,255,.2);border-radius:99px;background:rgba(255,255,255,.08);color:#eaf6ff;font-size:12px}
+.sky-hero .btn{background:linear-gradient(135deg,#73cbe4,#9baef5);color:#10203a;box-shadow:0 10px 32px #6dc5df33}
+.sky-panel{background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:26px;padding:clamp(20px,4vw,34px);box-shadow:0 18px 55px #06122635;margin:22px 0}
+.sky-panel h2{font-size:clamp(24px,4vw,34px);margin-bottom:12px;color:#fff}
+.sky-panel p,.sky-panel li{color:#d5e1f2;line-height:1.8}
+.sky-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+.sky-tile{padding:20px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.sky-tile .emoji{font-size:28px;display:block;margin-bottom:12px}
+.sky-tile h3{color:#fff;margin-bottom:8px}
+.sky-tile p{font-size:14px}
+.sky-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.sky-tab{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#eaf6ff;border-radius:999px;padding:11px 16px;cursor:pointer;font:inherit}
+.sky-tab[aria-selected="true"]{background:#b5e8f2;color:#10203a;border-color:transparent;font-weight:700}
+.sky-tabpanel{display:none}.sky-tabpanel.active{display:block;animation:skyFade .25s ease}
+@keyframes skyFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.sky-faq{border-top:1px solid rgba(255,255,255,.14);padding:16px 0}
+.sky-faq button{width:100%;text-align:left;border:0;background:none;color:#fff;font:600 16px/1.5 inherit;cursor:pointer;display:flex;justify-content:space-between;gap:16px}
+.sky-faq .answer{display:none;color:#d5e1f2;line-height:1.8;padding:12px 28px 0 0}
+.sky-faq.open .answer{display:block}
+.sky-note{font-size:13px!important;color:#b8cbe3!important}
+.sky-links a{color:#9ce4f3;text-decoration:none;border-bottom:1px solid #9ce4f355}
+.sky-links a:hover{border-color:#9ce4f3}
+.sky-back{color:#b9eaf5;text-decoration:none}
+.sky-footer{text-align:center;color:#b8cbe3;padding:26px 10px;font-size:13px}
+.sky-page footer{color:var(--text2)}
+@media(max-width:700px){.sky-hero{padding:65px 10px 50px;min-height:390px}.sky-wrap{padding-left:16px;padding-right:16px}.sky-panel{border-radius:21px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body class="sky-page" data-theme="dark">
+<nav>
+  <a href="index.html" class="logo">🌊 Aurionyx</a>
+  <div class="nav-links">
+    <a href="index.html">Главная</a><a href="apps.html">Приложения</a><a href="feedback.html">Отзывы</a><a href="support.html">Поддержка</a><a href="about.html">О проекте</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn" id="themeBtn" onclick="cycleTheme()" aria-label="Сменить тему">☀️</button>
+    <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Открыть меню">☰</button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMobileMenu()" aria-label="Закрыть меню">✕</button>
+  <a href="index.html">Главная</a><a href="apps.html">Приложения</a><a href="feedback.html">Отзывы</a><a href="support.html">Поддержка</a><a href="about.html">О проекте</a>
+</div>
+<header class="sky-hero">
+  <div class="sky-kicker">Aurionyx · Игровой обзор</div>
+  <h1>Sky: Children<br>of the Light</h1>
+  <p>Мир, в котором свет становится приглашением к исследованию, а маленькие добрые поступки помогают незнакомцам стать друзьями.</p>
+  <div><span class="sky-pill">☁️ Социальное приключение</span><span class="sky-pill">🕊️ Мирный игровой процесс</span><span class="sky-pill">✨ thatgamecompany</span></div>
+  <p style="margin-top:28px"><a class="btn" href="#overview">Исследовать обзор ↓</a></p>
+</header>
+<main class="sky-wrap" id="overview">
+  <section class="sky-panel">
+    <span class="sky-kicker">01 / Знакомство</span>
+    <h2>Что такое Sky?</h2>
+    <p><strong>Sky: Children of the Light</strong> — многопользовательское приключение от американской студии <strong>thatgamecompany</strong>, известной также по Journey и Flower. Игроки путешествуют по сказочным мирам, летают, открывают истории духов, собирают крылатый свет и встречают других путешественников.</p>
+    <div class="sky-grid">
+      <article class="sky-tile"><span class="emoji">🪽</span><h3>Исследование</h3><p>Семь атмосферных королевств, тайны, пейзажи и новые маршруты.</p></article>
+      <article class="sky-tile"><span class="emoji">🤝</span><h3>Взаимопомощь</h3><p>Игроки могут делиться светом, помогать друг другу и вместе проходить приключения.</p></article>
+      <article class="sky-tile"><span class="emoji">🎼</span><h3>Музыка и эмоции</h3><p>Жесты, музыкальные инструменты и совместные моменты — важная часть общения.</p></article>
+    </div>
+  </section>
+
+  <section class="sky-panel">
+    <span class="sky-kicker">02 / Студия и философия</span>
+    <h2>Кто создал игру?</h2>
+    <p>Sky разработана и издаётся <strong>thatgamecompany</strong> — независимой игровой студией из Калифорнии, США. Отдельная версия для материкового Китая выпускалась в сотрудничестве с NetEase.</p>
+    <div class="sky-tabs" role="tablist" aria-label="Информация о студии">
+      <button class="sky-tab" role="tab" aria-selected="true" aria-controls="tab-game" id="tabbtn-game">Философия игры</button>
+      <button class="sky-tab" role="tab" aria-selected="false" aria-controls="tab-studio" id="tabbtn-studio">Позиция студии</button>
+    </div>
+    <div class="sky-tabpanel active" role="tabpanel" id="tab-game" aria-labelledby="tabbtn-game">
+      <p>В центре игрового опыта — эмпатия, сотрудничество и доброжелательное общение. Sky позиционируется самой студией как мирное социальное приключение, где взаимодействие строится не на соревновании или боевых механиках, а на совместном исследовании.</p>
+    </div>
+    <div class="sky-tabpanel" role="tabpanel" id="tab-studio" aria-labelledby="tabbtn-studio">
+      <p>Не стоит приписывать студии формальную «строгую аполитичность» без прямого официального заявления. Корректнее сказать: основная публичная концепция Sky сосредоточена на человеческих связях, инклюзивности и доброте, а не на политической повестке.</p>
+    </div>
+  </section>
+
+  <section class="sky-panel">
+    <span class="sky-kicker">03 / Доступность</span>
+    <h2>Платформы, регионы и покупки</h2>
+    <p>Sky выходила на нескольких платформах, включая мобильные устройства, ПК и консоли. При этом доступность игры и внутриигровых покупок может отличаться в зависимости от страны, магазина и конкретной платформы.</p>
+    <div class="sky-grid">
+      <article class="sky-tile"><span class="emoji">📱</span><h3>Мобильные устройства</h3><p>iOS и Android — доступность проверяется в соответствующем магазине региона.</p></article>
+      <article class="sky-tile"><span class="emoji">💻</span><h3>Компьютеры</h3><p>Версия для ПК доступна через Steam в поддерживаемых регионах.</p></article>
+      <article class="sky-tile"><span class="emoji">🛍️</span><h3>Внутриигровые покупки</h3><p>Платёжные методы зависят от платформы и её региональных правил. Покупки не обязательны для знакомства с основным игровым миром.</p></article>
+    </div>
+    <div class="sky-faq" id="faq-region">
+      <button type="button" aria-expanded="false">Что с доступностью в России и Беларуси? <span>＋</span></button>
+      <div class="answer">Нельзя свести ситуацию к единому правилу для всех платформ. Например, Google официально приостановил биллинг Google Play для пользователей в России: внутриигровые покупки через эту систему недоступны, хотя бесплатные приложения могут оставаться доступными. На других платформах условия отличаются. Проверяйте актуальную информацию в магазине и официальной справке Sky.</div>
+    </div>
+    <div class="sky-faq" id="faq-policy">
+      <button type="button" aria-expanded="false">Вводила ли thatgamecompany отдельные санкции против игроков? <span>＋</span></button>
+      <div class="answer">В открытых официальных материалах, использованных для этой справки, нет подтверждения общего запрета на аккаунты игроков по гражданству. Но это не является гарантией доступности сервиса в каждой стране: ограничения магазинов, платежей, сетей и региональных сервисов могут действовать независимо от разработчика.</div>
+    </div>
+    <p class="sky-note">Важно: сообщения игроков о проблемах с подключением не доказывают автоматически, что причиной является конкретная блокировка. Сетевые сбои могут зависеть от провайдера, маршрутизации, серверов и региона.</p>
+  </section>
+
+  <section class="sky-panel sky-links">
+    <span class="sky-kicker">04 / Источники</span>
+    <h2>Проверить информацию</h2>
+    <ul>
+      <li><a href="https://www.thatskygame.com/" target="_blank" rel="noopener noreferrer">Официальный сайт Sky</a></li>
+      <li><a href="https://thatgamecompany.com/" target="_blank" rel="noopener noreferrer">thatgamecompany</a></li>
+      <li><a href="https://thatgamecompany.helpshift.com/hc/ru/17-sky-children-of-the-light/faq/1393-in-app-purchases-refunds/" target="_blank" rel="noopener noreferrer">Справка Sky: покупки и возвраты</a></li>
+      <li><a href="https://support.google.com/googleplay/answer/11950272" target="_blank" rel="noopener noreferrer">Google Play: изменения биллинга в России и Беларуси</a></li>
+      <li><a href="https://store.steampowered.com/app/2325290/Sky_Children_of_the_Light/" target="_blank" rel="noopener noreferrer">Sky в Steam</a></li>
+    </ul>
+    <p class="sky-note" style="margin-top:18px">Материал носит информационный характер. Региональная доступность и правила платформ могут меняться; дата подготовки страницы — 12 декабря 2026 года.</p>
+  </section>
+  <div class="sky-footer"><a class="sky-back" href="index.html">← Вернуться на Aurionyx</a><p style="margin-top:12px">© 2026 Aurionyx Corporation · Независимый информационный материал</p></div>
+</main>
+<script src="js/common.js"></script>
+<script>
+(function(){
+ const tabs=[...document.querySelectorAll('.sky-tab')];
+ tabs.forEach(btn=>btn.addEventListener('click',()=>{
+   tabs.forEach(t=>{t.setAttribute('aria-selected',String(t===btn));document.getElementById(t.getAttribute('aria-controls')).classList.toggle('active',t===btn);});
+ }));
+ document.querySelectorAll('.sky-faq button').forEach(btn=>btn.addEventListener('click',()=>{
+   const item=btn.parentElement;const open=item.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));btn.querySelector('span').textContent=open?'−':'＋';
+ }));
+})();
+</script>
+</body>
+</html>
