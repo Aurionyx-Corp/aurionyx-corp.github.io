@@ -122,6 +122,7 @@
     .feature:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(168,216,232,.09) 48%,transparent 72%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
     .feature:hover{transform:translateY(-5px);border-color:rgba(168,216,232,.38);box-shadow:0 16px 35px rgba(0,0,0,.16)}
     .feature:hover:after{transform:translateX(120%)}
+    .feature.selected{border-color:var(--gold);background:rgba(232,201,145,.09);box-shadow:0 0 0 1px rgba(232,201,145,.12)}
     .platform:hover{transform:translateY(-3px);border-color:rgba(232,201,145,.45);background:rgba(232,201,145,.055)}
     .source{transition:padding .2s,color .2s,background .2s}
     .source:hover{padding-left:10px;background:rgba(168,216,232,.035)}
@@ -351,10 +352,12 @@
 
       document.querySelectorAll('.feature').forEach(function(card){
         card.setAttribute('tabindex','0');
+        card.setAttribute('role','button');
+        card.setAttribute('aria-pressed','false');
         card.addEventListener('keydown',function(event){
-          if(event.key==='Enter'||event.key===' '){event.preventDefault();card.classList.toggle('selected');}
+          if(event.key==='Enter'||event.key===' '){event.preventDefault();const selected=card.classList.toggle('selected');card.setAttribute('aria-pressed',String(selected));}
         });
-        card.addEventListener('click',function(){card.classList.toggle('selected');});
+        card.addEventListener('click',function(){const selected=card.classList.toggle('selected');card.setAttribute('aria-pressed',String(selected));});
       });
     })();
   </script>
