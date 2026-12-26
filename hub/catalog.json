@@ -1,80 +1,91 @@
 {
-  "updated": "2026-12-04",
-  "apps": [
+  "updated": "2026-12-27",
+  "ecosystem": "Fogura Holding Ecosystem",
+  "companies": [
     {
-      "id": "nexus-infinity",
-      "name": "NEXUS ∞",
-      "subtitle": "Исследуй собственную цифровую вселенную",
-      "description": "Интерактивная вселенная с планетами, мирами и личным архивом исследователя.",
-      "icon": "✧",
-      "status": "ready",
-      "statusLabel": "Доступно",
-      "platforms": ["web"],
-      "categories": ["web"],
-      "url": "../nexus-infinity/",
-      "action": "Открыть проект",
-      "featured": true
+      "name": "Aurionyx Corporation",
+      "products": [
+        "laplayer",
+        "aurionyx-core"
+      ]
     },
     {
-      "id": "study",
-      "name": "Aurionyx Study",
-      "subtitle": "Учебное пространство",
-      "description": "Расписание, учебные материалы и электронная библиотека в одном месте.",
-      "icon": "▤",
+      "name": "Novarix Group",
+      "products": [
+        "novarix-flux"
+      ]
+    }
+  ],
+  "apps": [
+    {
+      "id": "mono-tv",
+      "name": "Mono TV",
+      "subtitle": "MonoNews · Fogura Holding",
+      "description": "Медиаплатформа MonoNews с эпизодами, озвучиванием и Telegram-интеграцией.",
+      "icon": "✦",
       "status": "ready",
       "statusLabel": "Доступно",
-      "platforms": ["web", "android"],
-      "categories": ["web", "android"],
-      "url": "../study/",
-      "action": "Открыть приложение"
+      "platforms": [
+        "web"
+      ],
+      "categories": [
+        "web"
+      ],
+      "url": "https://aurionyx-corp.github.io/mono-tv/",
+      "action": "Открыть Mono TV"
     },
     {
       "id": "laplayer",
-      "name": "LAPlayer",
-      "subtitle": "Liquid Audio Player",
-      "description": "Музыкальный плеер. Готовим единый выпуск для Android и Windows; ссылки на загрузки появятся после публикации проверенных сборок.",
+      "name": "LAPlayer 5 NEXT",
+      "subtitle": "Aurionyx Corporation · Ocean Glass",
+      "description": "Музыкальный плеер для Android и Windows. Проверенная тестовая сборка доступна отдельно; публичный выпуск готовится.",
       "icon": "♫",
       "status": "beta",
-      "statusLabel": "Готовится выпуск",
-      "platforms": ["android", "desktop"],
-      "categories": ["android", "desktop"],
-      "action": "Сборка готовится"
+      "statusLabel": "Подготовка релиза",
+      "platforms": [
+        "android",
+        "desktop"
+      ],
+      "categories": [
+        "android",
+        "desktop"
+      ],
+      "url": "https://github.com/Aurionyx-Corp/Aurionyx-LAPlayer",
+      "action": "Репозиторий проекта"
     },
     {
-      "id": "laiscanner",
-      "name": "LAIScanner",
-      "subtitle": "Liquid AI Scanner",
-      "description": "Концепция сканера документов с распознаванием текста и интеллектуальной обработкой.",
-      "icon": "▧",
-      "status": "soon",
-      "statusLabel": "В разработке",
-      "platforms": ["android"],
-      "categories": ["android"],
-      "action": "Скоро"
+      "id": "aurionyx-core",
+      "name": "Aurionyx Core",
+      "subtitle": "Aurionyx Corporation",
+      "description": "Общая технологическая основа и интеграционная платформа экосистемы Aurionyx.",
+      "icon": "✧",
+      "status": "beta",
+      "statusLabel": "Разработка",
+      "platforms": [
+        "android"
+      ],
+      "categories": [
+        "android"
+      ],
+      "url": "https://github.com/Aurionyx-Corp/Aurionyx-Core",
+      "action": "Репозиторий проекта"
     },
     {
-      "id": "laipdfreader",
-      "name": "LAIPDFReader",
-      "subtitle": "Liquid AI PDF Reader",
-      "description": "Читалка PDF-документов с удобной навигацией и дополнительными инструментами.",
-      "icon": "▤",
-      "status": "soon",
-      "statusLabel": "В разработке",
-      "platforms": ["android"],
-      "categories": ["android"],
-      "action": "Скоро"
-    },
-    {
-      "id": "ladevice-tycoon",
-      "name": "LADevice Tycoon",
-      "subtitle": "Build your device empire",
-      "description": "Игровая концепция о создании устройств и развитии собственной технологической компании.",
+      "id": "novarix-flux",
+      "name": "Novarix Flux",
+      "subtitle": "Novarix Group · Browser",
+      "description": "Новое браузерное направление Novarix Group.",
       "icon": "◇",
-      "status": "soon",
-      "statusLabel": "В разработке",
-      "platforms": ["android"],
-      "categories": ["android"],
-      "action": "Скоро"
+      "status": "beta",
+      "statusLabel": "Разработка",
+      "platforms": [
+        "web"
+      ],
+      "categories": [
+        "web"
+      ],
+      "url": "https://github.com/Aurionyx-Corp/Novarix-Flux",
+      "action": "Репозиторий проекта"
     }
   ]
 }
