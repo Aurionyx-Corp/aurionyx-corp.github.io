@@ -3,7 +3,9 @@
 Official web presence and product ecosystem of Fogura Holding.
 
 ## FE
-https://aurionyx-corp.github.io/astore/
+https://aurionyx-corp.github.io/fe/
+
+Legacy-compatible entry point: https://aurionyx-corp.github.io/astore/
 
 ## Structure
 - **Fogura Holding** — umbrella brand and ecosystem.
