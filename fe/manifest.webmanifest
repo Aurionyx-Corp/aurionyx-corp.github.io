@@ -1,0 +1,18 @@
+{
+  "name": "FE — Fogura Holding Ecosystem",
+  "short_name": "FE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#f3f6fb",
+  "description": "Единая экосистема продуктов и общей технологической платформы Fogura Holding.",
+  "icons": [
+    {
+      "src": "../astore/assets/astore-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
