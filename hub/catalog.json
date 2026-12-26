@@ -5,8 +5,7 @@
     {
       "name": "Aurionyx Corporation",
       "products": [
-        "laplayer",
-        "aurionyx-core"
+        "laplayer"
       ]
     },
     {
@@ -16,6 +15,15 @@
       ]
     }
   ],
+  "shared_platform": {
+    "id": "aurionyx-core",
+    "name": "Fogura Core",
+    "fullName": "Fogura Universal Core",
+    "owner": "Fogura Holding",
+    "developmentBy": "Aurionyx Corporation",
+    "repository": "https://github.com/Aurionyx-Corp/Aurionyx-Core",
+    "status": "beta"
+  },
   "apps": [
     {
       "id": "mono-tv",
@@ -55,9 +63,9 @@
     },
     {
       "id": "aurionyx-core",
-      "name": "Aurionyx Core",
-      "subtitle": "Aurionyx Corporation",
-      "description": "Общая технологическая основа и интеграционная платформа экосистемы Aurionyx.",
+      "name": "Fogura Core",
+      "subtitle": "Fogura Holding · Fogura Universal Core",
+      "description": "Общая технологическая основа Fogura Holding. Разработка и техническая реализация поручены Aurionyx Corporation.",
       "icon": "✧",
       "status": "beta",
       "statusLabel": "Разработка",
