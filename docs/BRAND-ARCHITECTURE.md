@@ -1,75 +1,34 @@
-# Структура брендов AURIONYX и суббренда Novarix
+# Fogura Holding — Brand Architecture
 
-**Статус:** зафиксированное направление развития  
-**Дата:** 10 декабря 2026 года  
-**Версия:** 1.1
+**Status:** strategic brand structure  
+**Date:** 27 December 2026
 
-## 1. Общая структура
+## Group structure
 
-AURIONYX остаётся основным брендом и материнской экосистемой. Внутри неё развивается суббренд **Novarix** (официальное написание, принятое в этой документации).
+**Fogura Holding** is the umbrella group and shared ecosystem identity.
 
-Novarix не заменяет AURIONYX и не является переименованием всей компании или экосистемы. Это отдельное направление для части приложений и будущих продуктов.
+### Aurionyx Corporation
+- **LAPlayer 5 NEXT** — Android and Windows multimedia player.
+- **Aurionyx Core** — shared ecosystem technology and integration foundation.
 
-## 2. Распределение приложений
+### Novarix Group
+- **Novarix Flux** — browser-focused product direction.
 
-### Основной бренд AURIONYX
+### Mono TV / MonoNews
+Mono TV remains an active media project in the wider Fogura Holding ecosystem.
 
-Под основным брендом остаются:
+## FE — Fogura Holding Ecosystem
+FE is the shared product directory and entry point for the group's active products. The former AStore name is retired in the interface; the legacy `/astore/` URL is retained for link compatibility.
 
-- **LAPlayer** — музыкальный проигрыватель.
-- **Meditation ∞** — приложение для медитации.
-- **AURIONYX Core** — базовый системный/экосистемный проект AURIONYX.
+## Repository allowlist
+The active public project set is:
+1. `Aurionyx-Corp/aurionyx-corp.github.io`
+2. `Aurionyx-Corp/mono-tv`
+3. `Aurionyx-Corp/Aurionyx-LAPlayer`
+4. `Aurionyx-Corp/Aurionyx-Core`
+5. `Aurionyx-Corp/Novarix-Flux`
 
-Эти проекты сохраняют принадлежность к основному бренду.
+Other projects are not listed as active products in FE. Their repositories are not deleted by this branding change.
 
-### Суббренд Novarix
-
-Под Novarix планируется передать остальные приложения экосистемы AURIONYX, кроме перечисленных выше.
-
-Перечень приложений и соответствующих репозиториев необходимо постепенно уточнить и зафиксировать в отдельном реестре. До такой инвентаризации нельзя считать конкретный репозиторий переданным только на основании этого документа.
-
-## 3. Подход к разработке Novarix
-
-Основной согласованный ориентир: разработка приложений Novarix будет вестись с использованием **Google AI Studio**.
-
-Предполагаемые причины выбора:
-
-- упростить процесс разработки;
-- рациональнее использовать доступные ресурсы;
-- ускорить создание и итерации приложений;
-- уменьшить объём сложной ручной настройки там, где это возможно.
-
-Google AI Studio — выбранный инструмент разработки, а не владелец Novarix и не материнский бренд. Продукты остаются частью экосистемы AURIONYX.
-
-## 4. Первый анонсированный продукт
-
-В направлении Novarix готовится приложение **«Моўнычок»**.
-
-На момент фиксации:
-- название известно;
-- приложение обозначено как будущий продукт Novarix;
-- подробное назначение, функции, платформы, сроки и статус готовности ещё предстоит описать.
-
-## 5. Правила принадлежности и брендинга
-
-1. AURIONYX остаётся основным брендом.
-2. Novarix обозначается как суббренд AURIONYX.
-3. LAPlayer, Meditation ∞ и AURIONYX Core остаются под AURIONYX.
-4. Остальные приложения планируется относить к Novarix после уточнения их списка и репозиториев.
-5. Использование Google AI Studio в разработке не меняет принадлежность продуктов к AURIONYX / Novarix.
-6. Публичные описания должны ясно показывать, какой бренд отвечает за конкретное приложение.
-
-## 6. Что ещё нужно уточнить
-
-- полный список приложений, которые переходят под Novarix;
-- точные GitHub-репозитории каждого приложения;
-- нужно ли создавать отдельную GitHub-организацию или достаточно отдельных репозиториев/каталогов;
-- миссия, аудитория и специализация Novarix;
-- визуальная идентичность и логотип;
-- описание и функции приложения «Моўнычок»;
-- правила указания авторства и бренда в приложениях.
-
-## 7. История изменений
-
-- **1.0 — 10.12.2026:** зафиксировано появление Novarix как нового суббренда AURIONYX.
-- **1.1 — 10.12.2026:** зафиксировано распределение LAPlayer, Meditation ∞ и AURIONYX Core под основным брендом; остальные приложения планируются к передаче Novarix; Google AI Studio определён как основной инструмент разработки направления; «Моўнычок» указан как готовящийся продукт Novarix.
+## Governance note
+This is a product and brand architecture, not a claim that the entities are legally incorporated subsidiaries of a registered holding company.
