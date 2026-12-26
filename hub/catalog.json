@@ -70,11 +70,9 @@
       "status": "beta",
       "statusLabel": "Разработка",
       "platforms": [
-        "android"
+        "core"
       ],
-      "categories": [
-        "android"
-      ],
+      "categories": [],
       "url": "https://github.com/Aurionyx-Corp/Aurionyx-Core",
       "action": "Репозиторий проекта"
     },
