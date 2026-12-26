@@ -24,7 +24,7 @@ The full name is retained in technical documentation. Do not use the abbreviatio
 Mono TV remains an active media project in the wider Fogura Holding ecosystem.
 
 ## FE — Fogura Holding Ecosystem
-FE is the shared product directory and entry point for the group's active products. The former AStore name is retired in the interface; the legacy `/astore/` URL is retained for link compatibility.
+FE is the shared product directory and entry point for the group's active products. The canonical public URL is `https://aurionyx-corp.github.io/fe/`. The legacy `/astore/` path remains a separately working FE entry point so old bookmarks and installed PWAs continue to work within their original scope; it is not deleted or redirected outside that scope.
 
 ## Repository allowlist
 The active public project set is:
