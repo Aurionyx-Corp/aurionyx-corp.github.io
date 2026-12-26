@@ -2,7 +2,7 @@
   "id": "./",
   "name": "FE — Fogura Holding Ecosystem",
   "short_name": "FE",
-  "description": "Единая экосистема продуктов Aurionyx Corporation и Novarix Group.",
+  "description": "Единая экосистема продуктов и общей технологической платформы Fogura Holding.",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
@@ -16,7 +16,7 @@
   ],
   "icons": [
     {
-      "src": "./icons/aurionyx.svg",
+      "src": "./icons/fe.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
