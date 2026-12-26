@@ -7,8 +7,10 @@ https://aurionyx-corp.github.io/astore/
 
 ## Structure
 - **Fogura Holding** — umbrella brand and ecosystem.
-- **Aurionyx Corporation** — LAPlayer 5 NEXT and Aurionyx Core.
+- **Aurionyx Corporation** — LAPlayer 5 NEXT; technical development of FE and Fogura Core.
+- **Fogura Core** — public name of Fogura Universal Core, the shared technology foundation of Fogura Holding. Its existing repository remains `Aurionyx-Corp/Aurionyx-Core` for compatibility.
 - **Novarix Group** — Novarix Flux browser project.
+- **FE** — Fogura Holding Ecosystem, developed and technically operated by Aurionyx Corporation.
 - **Mono TV** — MonoNews media platform.
 
 ## Official repositories
