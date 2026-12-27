@@ -1,12 +1,12 @@
 {
-  "name": "AStore — AURIONYX",
-  "short_name": "AStore",
+  "name": "FE — Fogura Holding Ecosystem",
+  "short_name": "FE",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3f6fb",
   "theme_color": "#f3f6fb",
-  "description": "Официальный каталог приложений AURIONYX",
+  "description": "Единая экосистема продуктов и общей технологической платформы Fogura Holding.",
   "icons": [
     {
       "src": "assets/astore-mark.svg",

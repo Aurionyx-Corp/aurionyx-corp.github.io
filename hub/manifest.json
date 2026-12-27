@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "AURIONYX App Hub",
-  "short_name": "Aurionyx",
-  "description": "Единый центр приложений и цифровых проектов Aurionyx.",
+  "name": "FE — Fogura Holding Ecosystem",
+  "short_name": "FE",
+  "description": "Единая экосистема продуктов и общей технологической платформы Fogura Holding.",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
@@ -10,10 +10,13 @@
   "orientation": "any",
   "background_color": "#08111f",
   "theme_color": "#0b1424",
-  "categories": ["utilities", "productivity"],
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
   "icons": [
     {
-      "src": "./icons/aurionyx.svg",
+      "src": "./icons/fe.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

@@ -1,4 +1,4 @@
-const CACHE_NAME = "aurionyx-app-hub-v1";
+const CACHE_NAME = "aurionyx-app-hub-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -6,7 +6,7 @@ const CORE_ASSETS = [
   "./app.js",
   "./catalog.json",
   "./manifest.json",
-  "./icons/aurionyx.svg"
+  "./icons/fe.svg"
 ];
 
 self.addEventListener("install", event => {
